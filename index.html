@@ -18,8 +18,6 @@
   --text: #333;
   --muted: #849199;
   --border: #e9edef;
-  --green: #23966b;
-  --sidebar: #183b45;
 }
 
 * {
@@ -81,13 +79,12 @@ main {
   color: var(--muted);
   margin: 0;
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .auth-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  max-width: 850px;
+  width: 100%;
+  max-width: 440px;
   margin: auto;
 }
 
@@ -95,13 +92,13 @@ main {
   background: white;
   border: 1px solid var(--border);
   border-radius: 15px;
-  padding: 25px;
-  box-shadow: 0 5px 22px rgba(0,0,0,.035);
+  padding: 27px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.045);
 }
 
 .card h2 {
   margin: 0 0 8px;
-  font-size: 19px;
+  font-size: 21px;
   color: var(--primary-dark);
 }
 
@@ -109,6 +106,7 @@ main {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
+  margin-bottom: 20px;
 }
 
 label {
@@ -120,7 +118,7 @@ label {
 
 input {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   border: 1px solid #d5dfe2;
   border-radius: 9px;
   font-size: 14px;
@@ -137,7 +135,7 @@ button {
   width: 100%;
   border: none;
   border-radius: 9px;
-  padding: 13px;
+  padding: 14px;
   margin-top: 20px;
   background: var(--primary);
   color: white;
@@ -156,10 +154,38 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.switch-text {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.switch-link {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+}
+
+.switch-link:hover {
+  color: var(--primary-dark);
+  background: none;
+  text-decoration: underline;
+}
+
 .status {
   padding: 12px;
   border-radius: 9px;
-  margin-top: 15px;
+  margin: 15px auto 0;
+  max-width: 440px;
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -243,12 +269,8 @@ footer {
     padding: 25px 14px;
   }
 
-  .auth-container {
-    grid-template-columns: 1fr;
-  }
-
   .card {
-    padding: 21px;
+    padding: 22px;
   }
 
   .welcome h1 {
@@ -281,10 +303,11 @@ footer {
     <p>Supporting one another through care, unity and collective responsibility.</p>
   </div>
 
-  <div class="auth-container" id="authContainer">
+  <div class="auth-container">
 
-    <!-- SIGN IN -->
-    <section class="card">
+    <!-- SIGN IN FORM: VISIBLE BY DEFAULT -->
+    <section class="card" id="loginCard">
+
       <h2>Sign in</h2>
       <p>Access your welfare management account.</p>
 
@@ -313,10 +336,20 @@ footer {
         </button>
 
       </form>
+
+      <div class="switch-text">
+        Don't have an account?
+        <br>
+        <button type="button" class="switch-link" id="showSignup">
+          Create Account
+        </button>
+      </div>
+
     </section>
 
-    <!-- REGISTRATION -->
-    <section class="card">
+    <!-- REGISTRATION FORM: HIDDEN BY DEFAULT -->
+    <section class="card hidden" id="signupCard">
+
       <h2>Create an account</h2>
       <p>Register to become a member of the welfare group.</p>
 
@@ -363,6 +396,15 @@ footer {
         </button>
 
       </form>
+
+      <div class="switch-text">
+        Already have an account?
+        <br>
+        <button type="button" class="switch-link" id="showLogin">
+          Back to Sign In
+        </button>
+      </div>
+
     </section>
 
   </div>
@@ -380,6 +422,7 @@ footer {
 </footer>
 
 <script>
+
 /* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
@@ -406,6 +449,24 @@ const db = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 
 let redirecting = false;
+
+
+/* SWITCH BETWEEN FORMS */
+
+function showLoginForm() {
+  $("loginCard").classList.remove("hidden");
+  $("signupCard").classList.add("hidden");
+  clearMessage();
+}
+
+function showSignupForm() {
+  $("loginCard").classList.add("hidden");
+  $("signupCard").classList.remove("hidden");
+  clearMessage();
+}
+
+$("showSignup").addEventListener("click", showSignupForm);
+$("showLogin").addEventListener("click", showLoginForm);
 
 
 /* MESSAGES */
@@ -451,6 +512,7 @@ async function redirectUser(user) {
     if (error) throw error;
 
     if (!data || !data.role) {
+
       redirecting = false;
       showLoader(false);
 
@@ -588,6 +650,8 @@ $("signupForm").addEventListener("submit", async function(e) {
       );
 
       $("signupForm").reset();
+
+      showLoginForm();
     }
 
   } catch (error) {
