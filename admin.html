@@ -2,1756 +2,968 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin | Zomba Welfare Management</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-:root{
-  --primary:#2E7382;
-  --primary-dark:#205866;
-  --light:#F4F4F4;
-  --white:#fff;
-  --text:#333;
-  --muted:#849199;
-  --border:#e9edef;
-  --green:#23966b;
-  --orange:#d88a32;
-  --red:#d95353;
-  --sidebar:#183b45;
-  --shadow:0 4px 18px rgba(0,0,0,.06);
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--light);
-  color:var(--text);
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-/* LOADER */
-#loader{
-  position:fixed;
-  inset:0;
-  background:var(--white);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:15px;
-  z-index:9999;
-}
-.spinner{
-  width:42px;
-  height:42px;
-  border:4px solid #dce8eb;
-  border-top-color:var(--primary);
-  border-radius:50%;
-  animation:spin 1s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* LAYOUT */
-.sidebar{
-  position:fixed;
-  top:0;
-  left:0;
-  bottom:0;
-  width:250px;
-  background:var(--sidebar);
-  color:white;
-  padding:25px 16px;
-  overflow-y:auto;
-  z-index:1000;
-  transition:.25s;
-}
-.brand{
-  padding:0 10px 25px;
-  border-bottom:1px solid rgba(255,255,255,.13);
-  margin-bottom:22px;
-}
-.brand h2{font-size:20px;line-height:1.4}
-.brand p{font-size:12px;color:#b9cbd0;margin-top:5px}
-.nav-label{
-  color:#9eb5bc;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:1.3px;
-  padding:12px 12px 8px;
-}
-.nav-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  width:100%;
-  padding:12px;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:#dce7e9;
-  text-align:left;
-  font-size:13px;
-  margin-bottom:4px;
-  transition:.2s;
-}
-.nav-item:hover,.nav-item.active{
-  background:var(--primary);
-  color:white;
-}
-.nav-icon{width:20px;text-align:center;font-size:16px}
-.sidebar-bottom{
-  margin-top:35px;
-  border-top:1px solid rgba(255,255,255,.13);
-  padding:18px 10px 0;
-}
-.admin-profile{font-size:13px;font-weight:bold}
-.admin-profile small{
-  display:block;
-  color:#b9cbd0;
-  font-weight:normal;
-  margin-top:5px;
-}
-.logout-btn{
-  margin-top:17px;
-  width:100%;
-  padding:10px;
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:7px;
-  background:transparent;
-  color:white;
-}
-
-.main{
-  margin-left:250px;
-  min-height:100vh;
-}
-.topbar{
-  height:72px;
-  background:white;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 30px;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:500;
-}
-.top-left{display:flex;align-items:center;gap:15px}
-.menu-btn{
-  display:none;
-  border:0;
-  background:transparent;
-  font-size:24px;
-}
-.topbar h3{font-size:17px}
-.top-right{font-size:12px;color:var(--muted)}
-.content{padding:28px 30px;max-width:1600px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.page-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:22px;
-}
-.page-heading h2{font-size:22px}
-.page-heading p{font-size:13px;color:var(--muted);margin-top:6px}
-
-/* CARDS */
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-  margin-bottom:25px;
-}
-.stat-card,.panel{
-  background:white;
-  border-radius:11px;
-  padding:20px;
-  box-shadow:var(--shadow);
-}
-.stat-card small{
-  color:var(--muted);
-  font-size:12px;
-}
-.stat-card h2{
-  font-size:26px;
-  margin-top:12px;
-  color:var(--primary-dark);
-}
-.stat-card .stat-note{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:7px;
-}
-.panel{margin-bottom:22px}
-.panel-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:17px;
-}
-.panel-heading h3{font-size:15px}
-.panel-heading p{font-size:12px;color:var(--muted);margin-top:5px}
-
-/* TABLES */
-.table-wrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{
-  text-align:left;
-  padding:13px 12px;
-  border-bottom:1px solid var(--border);
-  font-size:12px;
-  vertical-align:middle;
-}
-th{
-  color:var(--muted);
-  font-weight:600;
-  background:#fafcfc;
-}
-td{color:#46545a}
-.empty{text-align:center;color:var(--muted);padding:28px}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
-  text-transform:capitalize;
-  background:#edf1f2;
-  color:#617078;
-}
-.badge.paid,.badge.verified,.badge.completed,.badge.published{
-  background:#e3f4ed;color:#16835b;
-}
-.badge.pending,.badge.draft,.badge.ongoing{
-  background:#fff2df;color:#b87822;
-}
-.badge.rejected,.badge.unpaid,.badge.closed{
-  background:#fdeaea;color:#c34d4d;
-}
-
-/* FORMS */
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-.form-group{margin-bottom:14px}
-.form-group.full{grid-column:1/-1}
-.form-group label{
-  display:block;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:7px;
-  color:#526168;
-}
-.form-group input,.form-group select,.form-group textarea,
-.filter-input{
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:7px;
-  padding:11px 12px;
-  outline:none;
-  background:white;
-  color:var(--text);
-  font-size:13px;
-}
-.form-group textarea{min-height:85px;resize:vertical}
-.form-group input:focus,.form-group select:focus,
-.form-group textarea:focus,.filter-input:focus{
-  border-color:var(--primary);
-}
-.form-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:5px;
-}
-.btn{
-  border:0;
-  padding:10px 15px;
-  border-radius:7px;
-  font-size:12px;
-  font-weight:bold;
-}
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:var(--primary-dark)}
-.btn-secondary{background:#edf1f2;color:#526168}
-.btn-success{background:var(--green);color:white}
-.btn-danger{background:var(--red);color:white}
-.btn-warning{background:var(--orange);color:white}
-.btn-small{padding:7px 10px;font-size:11px;margin:2px}
-.toolbar{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-.toolbar .filter-input{max-width:230px}
-.toolbar select{max-width:200px}
-.message{
-  padding:11px 13px;
-  border-radius:7px;
-  font-size:12px;
-  margin:12px 0;
-  display:none;
-}
-.message.success{display:block;background:#e5f5ed;color:#18734f}
-.message.error{display:block;background:#fdeaea;color:#b83f3f}
-.split-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-.amount{
-  font-weight:bold;
-  color:var(--primary-dark);
-}
-.muted{color:var(--muted)}
-.actions{white-space:nowrap}
-
-/* MOBILE */
-.mobile-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.4);
-  z-index:900;
-}
-@media(max-width:1050px){
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{display:block}
-  .main{margin-left:0}
-  .menu-btn{display:block}
-  .topbar{padding:0 16px}
-  .content{padding:20px 15px}
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .stat-card{padding:15px}
-  .stat-card h2{font-size:21px}
-  .split-grid{grid-template-columns:1fr}
-  .page-heading{align-items:flex-start;flex-direction:column}
-}
-@media(max-width:430px){
-  .form-grid{grid-template-columns:1fr}
-  .form-group.full{grid-column:auto}
-  .stats-grid{grid-template-columns:1fr 1fr}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zomba Welfare | Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #152d36;
+      --green: #d4eedd;
+      --teal: #168d8b;
+      --bg: #f4f7f6;
+      --white: #fff;
+      --text: #26383d;
+      --muted: #718087;
+      --border: #e4eae8;
+      --danger: #c94b4b;
+      --warning: #d99527;
+      --success: #27845b;
+      --shadow: 0 5px 20px rgba(21,45,54,.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: white;
+      padding: 24px 15px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      overflow-y: auto;
+      z-index: 20;
+      transition: transform .25s;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      padding: 5px 12px 25px;
+      border-bottom: 1px solid #ffffff20;
+      margin-bottom: 20px;
+    }
+    .brand small {
+      display: block;
+      color: #b6d5c4;
+      font-size: 11px;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    .nav-label {
+      color: #9bb4b8;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      padding: 12px;
+    }
+    .nav-item {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #d5e1e2;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: left;
+      margin: 3px 0;
+      font-size: 13px;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: #ffffff18;
+      color: white;
+    }
+    .main {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      min-width: 0;
+    }
+    .topbar {
+      background: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar h2 { margin: 0; font-size: 18px; }
+    .user-info { font-size: 12px; color: var(--muted); }
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 23px;
+    }
+    .content { padding: 25px; max-width: 1500px; margin: auto; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .page-heading h1 { margin: 0; font-size: 23px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+    .stat, .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-size: 27px; font-weight: 800; margin-top: 10px; color: var(--navy); }
+    .panel { margin-bottom: 20px; }
+    .panel h3 { margin: 0 0 16px; font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { margin-bottom: 12px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; margin-bottom: 6px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: white;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); }
+    textarea { min-height: 85px; resize: vertical; }
+    .btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--teal);
+      color: white;
+    }
+    .btn:hover { opacity: .9; }
+    .btn.secondary { background: #e9f2ef; color: var(--navy); }
+    .btn.danger { background: var(--danger); }
+    .btn.small { padding: 7px 10px; font-size: 11px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar input { max-width: 300px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    th { color: var(--muted); font-size: 11px; background: #fafcfb; }
+    .badge {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #edf1f0;
+    }
+    .badge.paid, .badge.completed { background: #e2f4e9; color: var(--success); }
+    .badge.unpaid, .badge.overdue { background: #fdeaea; color: var(--danger); }
+    .badge.pending, .badge.planned { background: #fff3dc; color: #946313; }
+    .notice {
+      padding: 12px;
+      border-radius: 8px;
+      background: #edf6f2;
+      color: var(--navy);
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+    .empty { padding: 25px; text-align: center; color: var(--muted); font-size: 13px; }
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .login-card h2 { color: var(--navy); margin-top: 0; }
+    .login-card .field { margin: 18px 0; }
+    .hidden { display: none !important; }
+    .footer-note { font-size: 11px; color: var(--muted); margin-top: 15px; }
+    @media(max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; width: 100%; }
+      .menu-btn { display: block; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .content { padding: 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 480px) {
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat { padding: 13px; }
+      .stat-value { font-size: 21px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .topbar { padding: 13px 15px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div id="loader">
-  <div class="spinner"></div>
-  <strong>Loading administration...</strong>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h2>Zomba Welfare</h2>
+    <p class="muted">Administrator sign in</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      <button class="btn" style="width:100%">Sign in</button>
+      <p id="loginMessage" class="muted"></p>
+    </form>
+  </div>
 </div>
 
-<div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">ZOMBA WELFARE<small>Management System</small></div>
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-item active" data-page="dashboard">Dashboard</button>
+    <button class="nav-item" data-page="members">Member Management</button>
+    <button class="nav-item" data-page="contributions">Contributions</button>
+    <button class="nav-item" data-page="activities">Welfare Activities</button>
+    <button class="nav-item" data-page="finance">Finance & Expenditure</button>
+    <button class="nav-item" data-page="reports">Reports & Analytics</button>
+    <div class="nav-label">ACCOUNT</div>
+    <button class="nav-item" id="logoutBtn">Sign out</button>
+  </aside>
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <h2>Zomba Welfare</h2>
-    <p>Management System</p>
-  </div>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="user-info" id="userEmail"></div>
+    </header>
 
-  <div class="nav-label">Main menu</div>
+    <div class="content">
 
-  <button class="nav-item active" onclick="showSection('dashboard',this)">
-    <span class="nav-icon">▦</span> Dashboard
-  </button>
-  <button class="nav-item" onclick="showSection('members',this)">
-    <span class="nav-icon">♙</span> Member Management
-  </button>
-  <button class="nav-item" onclick="showSection('payments',this)">
-    <span class="nav-icon">⇄</span> Payment Verification
-  </button>
-  <button class="nav-item" onclick="showSection('contributions',this)">
-    <span class="nav-icon">▤</span> Contributions
-  </button>
+      <section class="page active" id="dashboard">
+        <div class="page-heading">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="muted">Welfare organisation overview</p>
+          </div>
+          <button class="btn secondary" onclick="refreshAll()">Refresh data</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Total Members</div><div class="stat-value" id="totalMembers">0</div></div>
+          <div class="stat"><div class="stat-label">Paid Contributions</div><div class="stat-value" id="paidCount">0</div></div>
+          <div class="stat"><div class="stat-label">Outstanding Contributions</div><div class="stat-value" id="unpaidCount">0</div></div>
+          <div class="stat"><div class="stat-label">Welfare Activities</div><div class="stat-value" id="activityCount">0</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Contribution Summary</h3>
+            <div id="dashboardContributionSummary" class="muted">Loading...</div>
+          </div>
+          <div class="panel">
+            <h3>Recent Welfare Activities</h3>
+            <div id="dashboardActivities" class="muted">Loading...</div>
+          </div>
+        </div>
+      </section>
 
-  <div class="nav-label">Welfare management</div>
+      <section class="page" id="members">
+        <div class="page-heading">
+          <div><h1>Member Management</h1><p class="muted">Manage registered welfare members</p></div>
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <input id="memberSearch" placeholder="Search members..." oninput="renderMembers()">
+            <button class="btn secondary" onclick="loadMembers()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Member</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
+              <tbody id="membersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  <button class="nav-item" onclick="showSection('activities',this)">
-    <span class="nav-icon">♡</span> Welfare Activities
-  </button>
-  <button class="nav-item" onclick="showSection('finance',this)">
-    <span class="nav-icon">₦</span> Finance & Expenditure
-  </button>
+      <section class="page" id="contributions">
+        <div class="page-heading">
+          <div><h1>Contribution Management</h1><p class="muted">Record monthly payments and view every member's status</p></div>
+          <button class="btn secondary" onclick="loadContributions()">Refresh</button>
+        </div>
+        <div class="notice">
+          Monthly contribution: MWK 7,000. Administrators record payments directly. All members can view the shared contribution status.
+        </div>
+        <div class="panel">
+          <h3>Record a Contribution Payment</h3>
+          <form id="recordPaymentForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Select Member</label>
+                <select id="paymentMember" required></select>
+              </div>
+              <div class="field">
+                <label>Contribution Month</label>
+                <input type="month" id="paymentMonth" required>
+              </div>
+              <div class="field">
+                <label>Amount Paid (MWK)</label>
+                <input type="number" id="paymentAmount" min="7000" value="7000" required>
+              </div>
+              <div class="field">
+                <label>Payment Date</label>
+                <input type="date" id="paymentDate" required>
+              </div>
+              <div class="field">
+                <label>Payment Reference (optional)</label>
+                <input id="paymentReference" placeholder="Transaction reference">
+              </div>
+              <div class="field">
+                <label>Notes (optional)</label>
+                <input id="paymentNotes" placeholder="Additional notes">
+              </div>
+            </div>
+            <button class="btn">Record Payment</button>
+          </form>
+          <p class="footer-note">Only administrators can record or change payment records.</p>
+        </div>
+        <div class="panel">
+          <h3>Shared Contribution Overview</h3>
+          <div class="toolbar">
+            <input type="month" id="contributionMonth" onchange="renderContributions()">
+            <input id="contributionSearch" placeholder="Search member..." oninput="renderContributions()">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Member</th><th>Month</th><th>Amount Due</th><th>Amount Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="contributionsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  <div class="nav-label">Administration</div>
+      <section class="page" id="activities">
+        <div class="page-heading">
+          <div><h1>Welfare Activities</h1><p class="muted">Plan and manage welfare events</p></div>
+        </div>
+        <div class="panel">
+          <h3 id="activityFormTitle">Add Welfare Activity</h3>
+          <form id="activityForm">
+            <input type="hidden" id="activityId">
+            <div class="form-grid">
+              <div class="field"><label>Activity Title</label><input id="activityTitle" required></div>
+              <div class="field"><label>Activity Type</label>
+                <select id="activityType" required>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Hospital Support">Hospital Support</option>
+                  <option value="Funeral Support">Funeral Support</option>
+                  <option value="Party">Party</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field"><label>Activity Date</label><input type="date" id="activityDate" required></div>
+              <div class="field"><label>Location</label><input id="activityLocation"></div>
+              <div class="field"><label>Status</label>
+                <select id="activityStatus">
+                  <option value="planned">Planned</option>
+                  <option value="ongoing">Ongoing</option>
+                  <option value="completed">Completed</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div class="field full"><label>Description</label><textarea id="activityDescription"></textarea></div>
+            </div>
+            <button class="btn">Save Activity</button>
+            <button type="button" class="btn secondary" onclick="resetActivityForm()">Clear</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Welfare Activities</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Activity</th><th>Type</th><th>Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="activitiesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  <button class="nav-item" onclick="showSection('reports',this)">
-    <span class="nav-icon">▥</span> Reports & Analytics
-  </button>
-  <button class="nav-item" onclick="showSection('announcements',this)">
-    <span class="nav-icon">▣</span> Announcements
-  </button>
-  <button class="nav-item" onclick="showSection('settings',this)">
-    <span class="nav-icon">⚙</span> System Settings
-  </button>
+      <section class="page" id="finance">
+        <div class="page-heading">
+          <div><h1>Finance & Expenditure</h1><p class="muted">Record and monitor welfare expenses</p></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Total Expenditure</div><div class="stat-value" id="totalExpenses">MWK 0</div></div>
+          <div class="stat"><div class="stat-label">Recorded Expenses</div><div class="stat-value" id="expenseCount">0</div></div>
+        </div>
+        <div class="panel">
+          <h3>Record Expenditure</h3>
+          <form id="expenseForm">
+            <div class="form-grid">
+              <div class="field"><label>Welfare Activity</label><select id="expenseActivity" required></select></div>
+              <div class="field"><label>Expense Date</label><input type="date" id="expenseDate" required></div>
+              <div class="field"><label>Amount (MWK)</label><input type="number" id="expenseAmount" min="1" required></div>
+              <div class="field"><label>Paid To</label><input id="expensePaidTo"></div>
+              <div class="field"><label>Receipt Reference</label><input id="expenseReceipt"></div>
+              <div class="field full"><label>Description</label><textarea id="expenseDescription" required></textarea></div>
+            </div>
+            <button class="btn">Save Expense</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Expenditure Records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Activity</th><th>Description</th><th>Paid To</th><th>Amount</th></tr></thead>
+              <tbody id="expensesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  <div class="sidebar-bottom">
-    <div class="admin-profile" id="adminName">Administrator
-      <small>System Administrator</small>
+      <section class="page" id="reports">
+        <div class="page-heading"><div><h1>Reports & Analytics</h1><p class="muted">Contribution and expenditure overview</p></div></div>
+        <div class="panel">
+          <h3>Contribution Report</h3>
+          <div class="toolbar">
+            <input type="month" id="reportMonth">
+            <button class="btn" onclick="loadReport()">Generate Report</button>
+            <button class="btn secondary" onclick="printReport()">Print</button>
+          </div>
+          <div id="reportOutput"></div>
+        </div>
+      </section>
+
     </div>
-    <button class="logout-btn" onclick="signOut()">Sign out</button>
-  </div>
-</aside>
-
-<main class="main">
-  <header class="topbar">
-    <div class="top-left">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-      <h3 id="pageHeading">Dashboard</h3>
-    </div>
-    <div class="top-right" id="todayText"></div>
-  </header>
-
-  <div class="content">
-
-    <!-- DASHBOARD -->
-    <section class="page active" id="dashboard">
-      <div class="page-heading">
-        <div>
-          <h2>Dashboard</h2>
-          <p>Overview of Zomba Welfare Management.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadDashboard()">Refresh data</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <small>Total Members</small>
-          <h2 id="totalMembers">—</h2>
-          <div class="stat-note">Registered welfare members</div>
-        </div>
-        <div class="stat-card">
-          <small>Pending Payments</small>
-          <h2 id="pendingPayments">—</h2>
-          <div class="stat-note">Awaiting verification</div>
-        </div>
-        <div class="stat-card">
-          <small>Collected Contributions</small>
-          <h2 id="totalCollected">—</h2>
-          <div class="stat-note">Recorded paid contributions</div>
-        </div>
-        <div class="stat-card">
-          <small>Outstanding Contributions</small>
-          <h2 id="totalOutstanding">—</h2>
-          <div class="stat-note">Unpaid contribution balances</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Recent Payment Submissions</h3>
-            <p>Latest payments submitted by members.</p>
-          </div>
-          <button class="btn btn-secondary" onclick="showSection('payments')">View all</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Amount</th>
-                <th>Transaction ID</th>
-                <th>Date Submitted</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="recentPayments">
-              <tr><td colspan="5" class="empty">Loading...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- MEMBERS -->
-    <section class="page" id="members">
-      <div class="page-heading">
-        <div>
-          <h2>Member Management</h2>
-          <p>View registered members and their account information.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadMembers()">Refresh members</button>
-      </div>
-
-      <div class="panel">
-        <div class="toolbar">
-          <input class="filter-input" id="memberSearch" placeholder="Search members..." oninput="renderMembers()">
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Member Since</th>
-              </tr>
-            </thead>
-            <tbody id="memberRows">
-              <tr><td colspan="4" class="empty">Loading members...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAYMENT VERIFICATION -->
-    <section class="page" id="payments">
-      <div class="page-heading">
-        <div>
-          <h2>Payment Verification</h2>
-          <p>Review, verify or reject member payment submissions.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadPayments()">Refresh payments</button>
-      </div>
-
-      <div class="panel">
-        <div class="toolbar">
-          <select class="filter-input" id="paymentFilter" onchange="renderPayments()">
-            <option value="all">All payments</option>
-            <option value="pending">Pending</option>
-            <option value="verified">Verified</option>
-            <option value="rejected">Rejected</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Amount</th>
-                <th>Transaction ID</th>
-                <th>Provider</th>
-                <th>Contribution Month</th>
-                <th>Date Submitted</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="paymentRows">
-              <tr><td colspan="8" class="empty">Loading payments...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTRIBUTIONS -->
-    <section class="page" id="contributions">
-      <div class="page-heading">
-        <div>
-          <h2>Contributions</h2>
-          <p>Monitor monthly contributions and member wallet balances.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadContributions()">Refresh</button>
-      </div>
-
-      <div class="toolbar">
-        <input type="month" class="filter-input" id="contributionMonth" onchange="renderContributions()">
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <small>Expected Contributions</small>
-          <h2 id="expectedTotal">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Collected Contributions</small>
-          <h2 id="collectedTotal">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Outstanding Contributions</small>
-          <h2 id="outstandingTotal">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Member Wallet Credit</small>
-          <h2 id="walletTotal">MWK 0</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Monthly Contribution Records</h3>
-            <p>Contribution obligations and payment status.</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Month</th>
-                <th>Base Amount</th>
-                <th>Penalty</th>
-                <th>Total Due</th>
-                <th>Amount Paid</th>
-                <th>Balance</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="contributionRows">
-              <tr><td colspan="8" class="empty">Loading contributions...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Member Wallet Balances</h3>
-            <p>Unallocated member credits.</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Wallet Credit</th>
-              </tr>
-            </thead>
-            <tbody id="walletRows">
-              <tr><td colspan="2" class="empty">Loading wallet balances...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- WELFARE ACTIVITIES -->
-    <section class="page" id="activities">
-      <div class="page-heading">
-        <div>
-          <h2>Welfare Activities</h2>
-          <p>Create and manage welfare activities and support initiatives.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadActivities()">Refresh activities</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <small>Total Activities</small>
-          <h2 id="activityTotal">0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Upcoming / Published</small>
-          <h2 id="activityUpcoming">0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Ongoing</small>
-          <h2 id="activityOngoing">0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Completed</small>
-          <h2 id="activityCompleted">0</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Create Welfare Activity</h3>
-            <p>Activities can be saved as drafts or published for members.</p>
-          </div>
-        </div>
-
-        <div id="activityMessage" class="message"></div>
-
-        <form id="activityForm">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="activityTitle">Activity title *</label>
-              <input id="activityTitle" required maxlength="150" placeholder="e.g. Hospital Support">
-            </div>
-            <div class="form-group">
-              <label for="activityCategory">Category *</label>
-              <select id="activityCategory" required>
-                <option value="">Select category</option>
-                <option value="Hospital Support">Hospital Support</option>
-                <option value="Funeral Support">Funeral Support</option>
-                <option value="Birthday">Birthday</option>
-                <option value="Party">Party</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="activityDate">Activity date</label>
-              <input type="date" id="activityDate">
-            </div>
-            <div class="form-group">
-              <label for="activityLocation">Location</label>
-              <input id="activityLocation" placeholder="Activity location">
-            </div>
-            <div class="form-group">
-              <label for="activityBudget">Budget amount (MWK) *</label>
-              <input type="number" id="activityBudget" min="0" step="0.01" required>
-            </div>
-            <div class="form-group">
-              <label for="activityStatus">Status *</label>
-              <select id="activityStatus" required>
-                <option value="draft">Draft</option>
-                <option value="published">Published</option>
-                <option value="ongoing">Ongoing</option>
-                <option value="completed">Completed</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
-            <div class="form-group full">
-              <label for="activityDescription">Description</label>
-              <textarea id="activityDescription" placeholder="Describe the welfare activity..."></textarea>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit" id="saveActivityBtn">Save activity</button>
-            <button class="btn btn-secondary" type="reset">Clear form</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Activity Records</h3>
-            <p>All activities recorded in the system.</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Activity</th>
-                <th>Category</th>
-                <th>Date</th>
-                <th>Budget</th>
-                <th>Expenditure</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="activityRows">
-              <tr><td colspan="7" class="empty">Loading activities...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINANCE -->
-    <section class="page" id="finance">
-      <div class="page-heading">
-        <div>
-          <h2>Finance & Expenditure</h2>
-          <p>Record and monitor expenditure for welfare activities.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadFinance()">Refresh finance</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <small>Total Activity Budgets</small>
-          <h2 id="financeBudget">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Total Expenditure</small>
-          <h2 id="financeSpent">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Remaining Budget</small>
-          <h2 id="financeRemaining">MWK 0</h2>
-        </div>
-        <div class="stat-card">
-          <small>Expense Records</small>
-          <h2 id="expenseCount">0</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Record Expenditure</h3>
-            <p>Record expenses against an existing welfare activity.</p>
-          </div>
-        </div>
-
-        <div id="expenseMessage" class="message"></div>
-
-        <form id="expenseForm">
-          <div class="form-grid">
-            <div class="form-group full">
-              <label for="expenseActivity">Welfare activity *</label>
-              <select id="expenseActivity" required>
-                <option value="">Select activity</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="expenseDate">Expense date *</label>
-              <input type="date" id="expenseDate" required>
-            </div>
-            <div class="form-group">
-              <label for="expenseAmount">Amount (MWK) *</label>
-              <input type="number" id="expenseAmount" min="0.01" step="0.01" required>
-            </div>
-            <div class="form-group full">
-              <label for="expenseDescription">Description *</label>
-              <input id="expenseDescription" required placeholder="What was the money used for?">
-            </div>
-            <div class="form-group">
-              <label for="expensePaidTo">Paid to</label>
-              <input id="expensePaidTo" placeholder="Recipient or supplier">
-            </div>
-            <div class="form-group">
-              <label for="expenseReceipt">Receipt reference</label>
-              <input id="expenseReceipt" placeholder="Receipt or transaction reference">
-            </div>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit" id="saveExpenseBtn">Save expenditure</button>
-            <button class="btn btn-secondary" type="reset">Clear form</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Expenditure Records</h3>
-            <p>Recorded expenses across welfare activities.</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Activity</th>
-                <th>Date</th>
-                <th>Description</th>
-                <th>Paid To</th>
-                <th>Amount</th>
-                <th>Receipt Reference</th>
-              </tr>
-            </thead>
-            <tbody id="expenseRows">
-              <tr><td colspan="6" class="empty">Loading expenditure...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- REPORTS -->
-    <section class="page" id="reports">
-      <div class="page-heading">
-        <div>
-          <h2>Reports & Analytics</h2>
-          <p>Summary of contribution and welfare activity information.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="loadDashboard();loadContributions();loadFinance()">Refresh reports</button>
-      </div>
-      <div class="panel">
-        <h3>Contribution Summary</h3>
-        <p class="muted" style="font-size:12px;margin-top:7px">
-          Use the Contributions section to review monthly expected, collected and outstanding amounts.
-        </p>
-        <div class="stats-grid" style="margin-top:18px">
-          <div class="stat-card">
-            <small>Expected</small>
-            <h2 id="reportExpected">MWK 0</h2>
-          </div>
-          <div class="stat-card">
-            <small>Collected</small>
-            <h2 id="reportCollected">MWK 0</h2>
-          </div>
-          <div class="stat-card">
-            <small>Outstanding</small>
-            <h2 id="reportOutstanding">MWK 0</h2>
-          </div>
-          <div class="stat-card">
-            <small>Activity Expenditure</small>
-            <h2 id="reportExpenses">MWK 0</h2>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ANNOUNCEMENTS -->
-    <section class="page" id="announcements">
-      <div class="page-heading">
-        <div>
-          <h2>Announcements</h2>
-          <p>Announcements management will be connected when the announcements table and its fields are confirmed.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <p class="muted" style="font-size:13px">
-          This section is reserved for publishing welfare notices and member announcements.
-        </p>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="page" id="settings">
-      <div class="page-heading">
-        <div>
-          <h2>System Settings</h2>
-          <p>Current welfare contribution configuration.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>Contribution Rules</h3>
-        <div style="margin-top:15px;line-height:2;font-size:13px">
-          <p><strong>Monthly contribution:</strong> MWK 7,000</p>
-          <p><strong>Payment window:</strong> 24th to the last day of each month</p>
-          <p><strong>Penalty:</strong> MWK 1,000</p>
-          <p><strong>Penalty application day:</strong> 24th</p>
-        </div>
-        <p class="muted" style="font-size:11px;margin-top:12px">
-          These values are displayed for reference. This page does not modify the existing contribution configuration.
-        </p>
-      </div>
-    </section>
-
-  </div>
-</main>
+  </main>
+</div>
 
 <script>
-/* ==========================================
-   SUPABASE CONFIGURATION
-========================================== */
 const SUPABASE_URL = "https://emmdhxlcqbvpvpjsmshz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Lu_e6XN9ZeXfQCPP5VkXqQ_jY6ceXzm";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_ANON_KEY = "sb_publishable_Lu_e6XN9ZeXfQCPP5VkXqQ_jY6ceXzm";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
-let memberData = [];
-let paymentData = [];
-let contributionData = [];
-let walletData = [];
-let activityData = [];
-let expenseData = [];
+let members = [];
+let contributions = [];
+let activities = [];
+let expenses = [];
 
-const money = value =>
-  "MWK " + Number(value || 0).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
+const MONTHLY_AMOUNT = 7000;
+const money = value => "MWK " + Number(value || 0).toLocaleString("en-US");
+const byId = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[char]);
+
+function today() {
+  return new Date().toLocaleDateString("en-CA");
+}
+function currentMonth() {
+  return today().slice(0,7);
+}
+function notify(message) {
+  alert(message);
+}
+
+async function initialise() {
+  const { data: { session } } = await db.auth.getSession();
+  if (session) await checkUser(session.user);
+  else showLogin();
+
+  db.auth.onAuthStateChange(async (_event, session) => {
+    if (!session) showLogin();
   });
-
-const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
-}[char]));
-
-const dateText = value => {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return safe(value);
-  return date.toLocaleDateString();
-};
-
-const monthText = value => {
-  if (!value) return "—";
-  const date = new Date(value + (String(value).length === 7 ? "-01" : ""));
-  return Number.isNaN(date.getTime())
-    ? safe(value)
-    : date.toLocaleDateString("en-US",{month:"long",year:"numeric"});
-};
-
-const statusBadge = status =>
-  `<span class="badge ${safe(String(status || "").toLowerCase())}">${safe(status || "Unknown")}</span>`;
-
-function showMessage(id,text,type="success"){
-  const el=document.getElementById(id);
-  if(!el)return;
-  el.textContent=text;
-  el.className="message "+type;
-  setTimeout(()=>{el.className="message";},5000);
 }
 
-function hideLoader(){
-  document.getElementById("loader").classList.add("hidden");
+function showLogin() {
+  byId("loginScreen").classList.remove("hidden");
+  byId("app").classList.add("hidden");
 }
 
-/* ==========================================
-   AUTHENTICATION AND ROLE CHECK
-========================================== */
-async function initialise(){
-  try{
-    const {data:{session},error}=await db.auth.getSession();
-    if(error)throw error;
+function showApp() {
+  byId("loginScreen").classList.add("hidden");
+  byId("app").classList.remove("hidden");
+}
 
-    if(!session){
-      window.location.replace("index.html");
-      return;
-    }
+async function checkUser(user) {
+  const { data, error } = await db
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
 
-    currentUser=session.user;
-
-    const {data:roleRow,error:roleError}=await db
-      .from("user_roles")
-      .select("role")
-      .eq("user_id",currentUser.id)
-      .maybeSingle();
-
-    if(roleError)throw roleError;
-
-    if(!roleRow || roleRow.role!=="admin"){
-      window.location.replace("member.html");
-      return;
-    }
-
-    const displayName =
-      currentUser.user_metadata?.full_name ||
-      currentUser.email ||
-      "Administrator";
-
-    document.getElementById("adminName").innerHTML =
-      `${safe(displayName)}<small>System Administrator</small>`;
-
-    document.getElementById("todayText").textContent =
-      new Date().toLocaleDateString("en-GB",{
-        weekday:"short",day:"numeric",month:"short",year:"numeric"
-      });
-
-    await loadInitialData();
-    hideLoader();
-
-  }catch(error){
-    console.error("Admin initialisation error:",error);
-    alert("Unable to load the administrator page. Please sign in again or contact the system administrator.");
+  if (error || !data || !["admin", "administrator"].includes(data.role)) {
     await db.auth.signOut();
-    window.location.replace("index.html");
+    byId("loginMessage").textContent = "This account does not have administrator access.";
+    showLogin();
+    return;
   }
+
+  currentUser = user;
+  byId("userEmail").textContent = user.email || "Administrator";
+  showApp();
+  await refreshAll();
 }
 
-async function signOut(){
+byId("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  byId("loginMessage").textContent = "Signing in...";
+  const { data, error } = await db.auth.signInWithPassword({
+    email: byId("loginEmail").value.trim(),
+    password: byId("loginPassword").value
+  });
+  if (error) {
+    byId("loginMessage").textContent = error.message;
+    return;
+  }
+  await checkUser(data.user);
+});
+
+byId("logoutBtn").addEventListener("click", async () => {
   await db.auth.signOut();
-  window.location.replace("index.html");
-}
+  currentUser = null;
+  showLogin();
+});
 
-/* ==========================================
-   NAVIGATION
-========================================== */
-function showSection(section,button){
-  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach(item=>item.classList.remove("active"));
+byId("menuBtn").addEventListener("click", () => byId("sidebar").classList.toggle("open"));
 
-  const target=document.getElementById(section);
-  if(target)target.classList.add("active");
-
-  if(button){
+document.querySelectorAll(".nav-item[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
     button.classList.add("active");
-  }else{
-    const nav=[...document.querySelectorAll(".nav-item")];
-    const found=nav.find(item=>item.getAttribute("onclick")?.includes(`'${section}'`));
-    if(found)found.classList.add("active");
-  }
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    byId(button.dataset.page).classList.add("active");
+    byId("pageTitle").textContent = button.textContent.trim();
+    byId("sidebar").classList.remove("open");
+  });
+});
 
-  const headings={
-    dashboard:"Dashboard",
-    members:"Member Management",
-    payments:"Payment Verification",
-    contributions:"Contributions",
-    activities:"Welfare Activities",
-    finance:"Finance & Expenditure",
-    reports:"Reports & Analytics",
-    announcements:"Announcements",
-    settings:"System Settings"
-  };
-
-  document.getElementById("pageHeading").textContent=headings[section] || "Administration";
-
-  if(window.innerWidth<=760)toggleSidebar(false);
-
-  if(section==="members")loadMembers();
-  if(section==="payments")loadPayments();
-  if(section==="contributions")loadContributions();
-  if(section==="activities")loadActivities();
-  if(section==="finance")loadFinance();
-}
-
-function toggleSidebar(force){
-  const sidebar=document.getElementById("sidebar");
-  const overlay=document.getElementById("mobileOverlay");
-  const shouldOpen=typeof force==="boolean" ? force : !sidebar.classList.contains("open");
-  sidebar.classList.toggle("open",shouldOpen);
-  overlay.classList.toggle("show",shouldOpen);
-}
-
-/* ==========================================
-   INITIAL DATA
-========================================== */
-async function loadInitialData(){
-  await Promise.allSettled([
-    loadDashboard(),
+async function refreshAll() {
+  await Promise.all([
     loadMembers(),
-    loadPayments(),
     loadContributions(),
     loadActivities(),
     loadFinance()
   ]);
+  updateDashboard();
 }
 
-/* ==========================================
-   MEMBER DATA
-========================================== */
-function memberName(memberId){
-  const member=memberData.find(item=>item.id===memberId);
-  return member?.full_name || member?.name || member?.email || "Member";
-}
+async function loadMembers() {
+  const { data, error } = await db
+    .from("profiles")
+    .select("*")
+    .order("created_at", { ascending: true });
 
-async function loadMembers(){
-  const body=document.getElementById("memberRows");
-  body.innerHTML='<tr><td colspan="4" class="empty">Loading members...</td></tr>';
-
-  const {data,error}=await db.from("profiles").select("*");
-
-  if(error){
-    console.error("Members:",error);
-    body.innerHTML='<tr><td colspan="4" class="empty">Unable to load members.</td></tr>';
+  if (error) {
+    console.error(error);
+    notify("Could not load members: " + error.message);
     return;
   }
 
-  memberData=data||[];
+  members = data || [];
   renderMembers();
+  populateMemberSelect();
+  byId("totalMembers").textContent = members.length;
 }
 
-function renderMembers(){
-  const search=(document.getElementById("memberSearch")?.value||"").toLowerCase();
-  const filtered=memberData.filter(member=>{
-    const text=[
-      member.full_name,member.name,member.email,member.phone_number,member.phone
-    ].join(" ").toLowerCase();
-    return text.includes(search);
-  });
+function memberName(member) {
+  return member.full_name || member.name || member.email || "Unnamed member";
+}
 
-  const body=document.getElementById("memberRows");
+function renderMembers() {
+  const search = (byId("memberSearch")?.value || "").toLowerCase();
+  const rows = members.filter(member =>
+    [memberName(member), member.email, member.phone]
+      .filter(Boolean).join(" ").toLowerCase().includes(search)
+  );
 
-  if(!filtered.length){
-    body.innerHTML='<tr><td colspan="4" class="empty">No members found.</td></tr>';
-    return;
-  }
-
-  body.innerHTML=filtered.map(member=>`
+  byId("membersTable").innerHTML = rows.map(member => `
     <tr>
-      <td><strong>${safe(member.full_name||member.name||"Member")}</strong></td>
-      <td>${safe(member.email||"—")}</td>
-      <td>${safe(member.phone_number||member.phone||"—")}</td>
-      <td>${dateText(member.created_at)}</td>
+      <td>${esc(memberName(member))}</td>
+      <td>${esc(member.email || "-")}</td>
+      <td>${esc(member.phone || "-")}</td>
+      <td><span class="badge">${esc(member.status || "Active")}</span></td>
     </tr>
-  `).join("");
+  `).join("") || `<tr><td colspan="4" class="empty">No members found.</td></tr>`;
 }
 
-/* ==========================================
-   DASHBOARD
-========================================== */
-async function loadDashboard(){
-  try{
-    const [profiles,payments,obligations]=await Promise.all([
-      db.from("profiles").select("id",{count:"exact",head:true}),
-      db.from("payment_submissions").select("id",{count:"exact",head:true}).eq("status","pending"),
-      db.from("contribution_obligations").select("amount_due,amount_paid,status")
-    ]);
-
-    if(profiles.error)throw profiles.error;
-    if(payments.error)throw payments.error;
-    if(obligations.error)throw obligations.error;
-
-    const obligationsList=obligations.data||[];
-    const collected=obligationsList.reduce((sum,item)=>sum+Number(item.amount_paid||0),0);
-    const outstanding=obligationsList.reduce((sum,item)=>{
-      const due=Number(item.amount_due||0);
-      const paid=Number(item.amount_paid||0);
-      return sum+Math.max(0,due-paid);
-    },0);
-
-    document.getElementById("totalMembers").textContent=profiles.count??0;
-    document.getElementById("pendingPayments").textContent=payments.count??0;
-    document.getElementById("totalCollected").textContent=money(collected);
-    document.getElementById("totalOutstanding").textContent=money(outstanding);
-
-    await loadRecentPayments();
-
-  }catch(error){
-    console.error("Dashboard:",error);
-  }
+function populateMemberSelect() {
+  byId("paymentMember").innerHTML =
+    `<option value="">Select member</option>` +
+    members.map(member => `<option value="${esc(member.id)}">${esc(memberName(member))}</option>`).join("");
 }
 
-async function loadRecentPayments(){
-  const body=document.getElementById("recentPayments");
-  const {data,error}=await db
-    .from("payment_submissions")
+async function loadContributions() {
+  const { data, error } = await db
+    .from("contribution_obligations")
     .select("*")
-    .order("created_at",{ascending:false})
-    .limit(6);
+    .order("due_date", { ascending: false });
 
-  if(error){
-    body.innerHTML='<tr><td colspan="5" class="empty">Unable to load recent payments.</td></tr>';
+  if (error) {
+    console.error(error);
+    notify("Could not load contributions: " + error.message);
     return;
   }
 
-  const rows=data||[];
-  if(!rows.length){
-    body.innerHTML='<tr><td colspan="5" class="empty">No payment submissions yet.</td></tr>';
-    return;
-  }
-
-  body.innerHTML=rows.map(payment=>`
-    <tr>
-      <td>${safe(memberName(payment.member_id))}</td>
-      <td>${money(payment.amount)}</td>
-      <td>${safe(payment.transaction_id||"—")}</td>
-      <td>${dateText(payment.created_at)}</td>
-      <td>${statusBadge(payment.status)}</td>
-    </tr>
-  `).join("");
-}
-
-/* ==========================================
-   PAYMENT VERIFICATION
-========================================== */
-async function loadPayments(){
-  const body=document.getElementById("paymentRows");
-  body.innerHTML='<tr><td colspan="8" class="empty">Loading payments...</td></tr>';
-
-  const {data,error}=await db
-    .from("payment_submissions")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error("Payments:",error);
-    body.innerHTML='<tr><td colspan="8" class="empty">Unable to load payments.</td></tr>';
-    return;
-  }
-
-  paymentData=data||[];
-  renderPayments();
-  await loadRecentPayments();
-}
-
-function renderPayments(){
-  const filter=document.getElementById("paymentFilter")?.value||"all";
-  const rows=filter==="all"
-    ?paymentData
-    :paymentData.filter(item=>(item.status||"").toLowerCase()===filter);
-
-  const body=document.getElementById("paymentRows");
-
-  if(!rows.length){
-    body.innerHTML='<tr><td colspan="8" class="empty">No payments found.</td></tr>';
-    return;
-  }
-
-  body.innerHTML=rows.map(payment=>{
-    const month=payment.contribution_month || payment.selected_month || "—";
-    const pending=(payment.status||"").toLowerCase()==="pending";
-
-    return `
-      <tr>
-        <td>${safe(memberName(payment.member_id))}</td>
-        <td>${money(payment.amount)}</td>
-        <td>${safe(payment.transaction_id||"—")}</td>
-        <td>${safe(payment.provider||"—")}</td>
-        <td>${safe(month)}</td>
-        <td>${dateText(payment.created_at)}</td>
-        <td>${statusBadge(payment.status)}</td>
-        <td class="actions">
-          ${pending?`
-            <button class="btn btn-success btn-small" onclick="decidePayment('${payment.id}','verified')">Verify</button>
-            <button class="btn btn-danger btn-small" onclick="decidePayment('${payment.id}','rejected')">Reject</button>
-          `:"—"}
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-async function decidePayment(paymentId,decision){
-  let reason=null;
-
-  if(decision==="rejected"){
-    reason=prompt("Enter the reason for rejecting this payment:");
-    if(reason===null)return;
-    if(!reason.trim()){
-      alert("Please provide a rejection reason.");
-      return;
-    }
-  }else{
-    if(!confirm("Are you sure you want to verify this payment?"))return;
-  }
-
-  try{
-    const {error}=await db.rpc("process_payment_submission",{
-      p_payment_id:paymentId,
-      p_decision:decision,
-      p_rejection_reason:reason
-    });
-
-    if(error)throw error;
-
-    alert(decision==="verified"
-      ?"Payment verified successfully."
-      :"Payment rejected successfully.");
-
-    await Promise.all([
-      loadPayments(),
-      loadDashboard(),
-      loadContributions()
-    ]);
-
-  }catch(error){
-    console.error("Payment decision:",error);
-    alert("Unable to process payment: "+error.message);
-  }
-}
-
-/* ==========================================
-   CONTRIBUTIONS AND WALLETS
-========================================== */
-async function loadContributions(){
-  const body=document.getElementById("contributionRows");
-  body.innerHTML='<tr><td colspan="8" class="empty">Loading contributions...</td></tr>';
-
-  const [obligations,wallets]=await Promise.all([
-    db.from("contribution_obligations")
-      .select("*")
-      .order("contribution_month",{ascending:false}),
-    db.from("member_wallet_transactions")
-      .select("*")
-      .order("created_at",{ascending:false})
-  ]);
-
-  if(obligations.error){
-    console.error("Contributions:",obligations.error);
-    body.innerHTML='<tr><td colspan="8" class="empty">Unable to load contribution records.</td></tr>';
-    return;
-  }
-
-  if(wallets.error){
-    console.error("Wallets:",wallets.error);
-  }
-
-  contributionData=obligations.data||[];
-  walletData=wallets.data||[];
-
+  contributions = data || [];
   renderContributions();
-  renderWallets();
+  updateDashboard();
 }
 
-function renderContributions(){
-  const selectedMonth=document.getElementById("contributionMonth")?.value||"";
+function obligationMonth(item) {
+  if (item.contribution_month) return String(item.contribution_month).slice(0,7);
+  if (item.month) return String(item.month).slice(0,7);
+  if (item.due_date) return String(item.due_date).slice(0,7);
+  return "";
+}
 
-  const rows=contributionData.filter(item=>{
-    return !selectedMonth || String(item.contribution_month||"").startsWith(selectedMonth);
+function paidAmount(item) {
+  return Number(item.amount_paid ?? item.paid_amount ?? (item.status === "paid" ? item.amount_due : 0) ?? 0);
+}
+
+function renderContributions() {
+  const month = byId("contributionMonth").value || currentMonth();
+  const search = (byId("contributionSearch").value || "").toLowerCase();
+
+  const rows = contributions.filter(item => {
+    const member = members.find(m => m.id === item.member_id);
+    return obligationMonth(item) === month &&
+      memberName(member || {}).toLowerCase().includes(search);
   });
 
-  const expected=rows.reduce((sum,item)=>sum+Number(item.amount_due||0),0);
-  const collected=rows.reduce((sum,item)=>sum+Number(item.amount_paid||0),0);
-  const outstanding=rows.reduce((sum,item)=>{
-    return sum+Math.max(0,Number(item.amount_due||0)-Number(item.amount_paid||0));
-  },0);
+  byId("contributionsTable").innerHTML = rows.map(item => {
+    const member = members.find(m => m.id === item.member_id);
+    const due = Number(item.amount_due || MONTHLY_AMOUNT);
+    const paid = paidAmount(item);
+    const balance = Math.max(0, due - paid);
+    const isPaid = item.status === "paid" || paid >= due;
+    return `<tr>
+      <td>${esc(memberName(member || {}))}</td>
+      <td>${esc(obligationMonth(item))}</td>
+      <td>${money(due)}</td>
+      <td>${money(paid)}</td>
+      <td>${money(balance)}</td>
+      <td><span class="badge ${isPaid ? "paid" : "unpaid"}">${isPaid ? "Paid" : "Unpaid"}</span></td>
+      <td>${isPaid ? "—" : `<button class="btn small" onclick="markContributionPaid('${esc(item.id)}')">Mark Paid</button>`}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty">No contribution obligations found for ${esc(month)}.</td></tr>`;
 
-  document.getElementById("expectedTotal").textContent=money(expected);
-  document.getElementById("collectedTotal").textContent=money(collected);
-  document.getElementById("outstandingTotal").textContent=money(outstanding);
+  const paid = rows.filter(item => item.status === "paid" || paidAmount(item) >= Number(item.amount_due || MONTHLY_AMOUNT)).length;
+  byId("paidCount").textContent = paid;
+  byId("unpaidCount").textContent = rows.length - paid;
+}
 
-  document.getElementById("reportExpected").textContent=money(expected);
-  document.getElementById("reportCollected").textContent=money(collected);
-  document.getElementById("reportOutstanding").textContent=money(outstanding);
+byId("paymentMonth").value = currentMonth();
+byId("paymentDate").value = today();
+byId("contributionMonth").value = currentMonth();
+byId("reportMonth").value = currentMonth();
 
-  const body=document.getElementById("contributionRows");
+async function markContributionPaid(obligationId) {
+  if (!confirm("Mark this contribution as fully paid?")) return;
 
-  if(!rows.length){
-    body.innerHTML='<tr><td colspan="8" class="empty">No contribution records found for this period.</td></tr>';
+  const { error } = await db
+    .from("contribution_obligations")
+    .update({
+      status: "paid",
+      amount_paid: MONTHLY_AMOUNT,
+      paid_at: new Date().toISOString(),
+      recorded_by: currentUser.id
+    })
+    .eq("id", obligationId);
+
+  if (error) {
+    notify("Could not update contribution: " + error.message);
     return;
   }
 
-  body.innerHTML=rows.map(item=>{
-    const due=Number(item.amount_due||0);
-    const paid=Number(item.amount_paid||0);
-    const balance=Math.max(0,due-paid);
-
-    return `
-      <tr>
-        <td>${safe(memberName(item.member_id))}</td>
-        <td>${monthText(item.contribution_month)}</td>
-        <td>${money(item.base_amount_due)}</td>
-        <td>${money(item.penalty_amount_due)}</td>
-        <td>${money(due)}</td>
-        <td>${money(paid)}</td>
-        <td>${money(balance)}</td>
-        <td>${statusBadge(item.status)}</td>
-      </tr>
-    `;
-  }).join("");
+  notify("Contribution marked as paid.");
+  await loadContributions();
 }
 
-function renderWallets(){
-  const balances={};
+byId("recordPaymentForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-  walletData.forEach(item=>{
-    const memberId=item.member_id;
-    if(!memberId)return;
+  const memberId = byId("paymentMember").value;
+  const month = byId("paymentMonth").value;
+  const amount = Number(byId("paymentAmount").value);
+  const paymentDate = byId("paymentDate").value;
 
-    if(!balances[memberId])balances[memberId]=0;
-
-    const amount=Number(item.amount||0);
-    const direction=(item.direction||"").toLowerCase();
-
-    if(direction==="credit")balances[memberId]+=amount;
-    else if(direction==="debit")balances[memberId]-=amount;
-  });
-
-  const entries=Object.entries(balances).filter(([,balance])=>balance>0);
-  const total=entries.reduce((sum,[,balance])=>sum+balance,0);
-
-  document.getElementById("walletTotal").textContent=money(total);
-
-  const body=document.getElementById("walletRows");
-
-  if(!entries.length){
-    body.innerHTML='<tr><td colspan="2" class="empty">No available wallet balances.</td></tr>';
+  if (!memberId || !month || amount < MONTHLY_AMOUNT || !paymentDate) {
+    notify("Please complete the payment details. The amount must cover the full monthly contribution.");
     return;
   }
 
-  body.innerHTML=entries.map(([memberId,balance])=>`
-    <tr>
-      <td>${safe(memberName(memberId))}</td>
-      <td class="amount">${money(balance)}</td>
-    </tr>
-  `).join("");
-}
+  const obligation = contributions.find(item =>
+    item.member_id === memberId && obligationMonth(item) === month
+  );
 
-/* ==========================================
-   WELFARE ACTIVITIES
-========================================== */
-async function loadActivities(){
-  const body=document.getElementById("activityRows");
-  body.innerHTML='<tr><td colspan="7" class="empty">Loading activities...</td></tr>';
+  if (!obligation) {
+    notify("No contribution obligation exists for this member and month. Generate the monthly obligations first.");
+    return;
+  }
 
-  const {data,error}=await db
+  if (obligation.status === "paid" || paidAmount(obligation) >= Number(obligation.amount_due || MONTHLY_AMOUNT)) {
+    notify("This member's contribution is already marked as paid.");
+    return;
+  }
+
+  const { error } = await db.from("contribution_obligations").update({
+    status: "paid",
+    amount_paid: amount,
+    paid_at: new Date(paymentDate + "T12:00:00").toISOString(),
+    recorded_by: currentUser.id,
+    payment_reference: byId("paymentReference").value.trim() || null,
+    payment_notes: byId("paymentNotes").value.trim() || null
+  }).eq("id", obligation.id);
+
+  if (error) {
+    notify("Payment could not be recorded: " + error.message);
+    return;
+  }
+
+  notify("Payment recorded successfully. The shared contribution status has been updated.");
+  byId("recordPaymentForm").reset();
+  byId("paymentMonth").value = currentMonth();
+  byId("paymentDate").value = today();
+  byId("paymentAmount").value = MONTHLY_AMOUNT;
+  await loadContributions();
+});
+
+async function loadActivities() {
+  const { data, error } = await db
     .from("welfare_activities")
     .select("*")
-    .order("created_at",{ascending:false});
+    .order("activity_date", { ascending: false });
 
-  if(error){
-    console.error("Activities:",error);
-    body.innerHTML='<tr><td colspan="7" class="empty">Unable to load activities.</td></tr>';
+  if (error) {
+    console.error(error);
+    notify("Could not load activities: " + error.message);
     return;
   }
 
-  activityData=data||[];
+  activities = data || [];
   renderActivities();
   populateActivitySelect();
-  await loadExpenseData();
+  byId("activityCount").textContent = activities.length;
 }
 
-function renderActivities(){
-  const rows=activityData;
-  const total=rows.length;
-  const upcoming=rows.filter(item=>item.status==="published").length;
-  const ongoing=rows.filter(item=>item.status==="ongoing").length;
-  const completed=rows.filter(item=>item.status==="completed").length;
-
-  document.getElementById("activityTotal").textContent=total;
-  document.getElementById("activityUpcoming").textContent=upcoming;
-  document.getElementById("activityOngoing").textContent=ongoing;
-  document.getElementById("activityCompleted").textContent=completed;
-
-  const expenseTotals={};
-  expenseData.forEach(expense=>{
-    expenseTotals[expense.activity_id]=
-      (expenseTotals[expense.activity_id]||0)+Number(expense.amount||0);
-  });
-
-  const body=document.getElementById("activityRows");
-
-  if(!rows.length){
-    body.innerHTML='<tr><td colspan="7" class="empty">No welfare activities have been created.</td></tr>';
-    return;
-  }
-
-  body.innerHTML=rows.map(activity=>`
+function renderActivities() {
+  byId("activitiesTable").innerHTML = activities.map(item => `
     <tr>
-      <td><strong>${safe(activity.title)}</strong></td>
-      <td>${safe(activity.category)}</td>
-      <td>${dateText(activity.activity_date)}</td>
-      <td>${money(activity.budget_amount)}</td>
-      <td>${money(expenseTotals[activity.id]||0)}</td>
-      <td>${statusBadge(activity.status)}</td>
-      <td class="actions">
-        <button class="btn btn-secondary btn-small" onclick="editActivity('${activity.id}')">Edit</button>
-        <button class="btn btn-warning btn-small" onclick="shareActivity('${activity.id}')">Share</button>
-      </td>
+      <td>${esc(item.title)}</td>
+      <td>${esc(item.activity_type || "-")}</td>
+      <td>${esc(item.activity_date || "-")}</td>
+      <td>${esc(item.location || "-")}</td>
+      <td><span class="badge ${esc(item.status || "planned")}">${esc(item.status || "planned")}</span></td>
+      <td><button class="btn small secondary" onclick="editActivity('${esc(item.id)}')">Edit</button></td>
     </tr>
-  `).join("");
+  `).join("") || `<tr><td colspan="6" class="empty">No activities recorded.</td></tr>`;
+
+  byId("dashboardActivities").innerHTML = activities.slice(0,5).map(item =>
+    `<p><strong>${esc(item.title)}</strong><br><span class="muted">${esc(item.activity_date || "")} · ${esc(item.status || "")}</span></p>`
+  ).join("") || "No activities recorded.";
 }
 
-document.getElementById("activityForm").addEventListener("submit",async event=>{
+function resetActivityForm() {
+  byId("activityForm").reset();
+  byId("activityId").value = "";
+  byId("activityFormTitle").textContent = "Add Welfare Activity";
+}
+
+function editActivity(id) {
+  const item = activities.find(activity => activity.id === id);
+  if (!item) return;
+  byId("activityId").value = item.id;
+  byId("activityTitle").value = item.title || "";
+  byId("activityType").value = item.activity_type || "Other";
+  byId("activityDate").value = item.activity_date || "";
+  byId("activityLocation").value = item.location || "";
+  byId("activityStatus").value = item.status || "planned";
+  byId("activityDescription").value = item.description || "";
+  byId("activityFormTitle").textContent = "Edit Welfare Activity";
+  document.querySelector('[data-page="activities"]').click();
+}
+
+byId("activityForm").addEventListener("submit", async event => {
   event.preventDefault();
-
-  const button=document.getElementById("saveActivityBtn");
-  button.disabled=true;
-  button.textContent="Saving...";
-
-  const record={
-    title:document.getElementById("activityTitle").value.trim(),
-    category:document.getElementById("activityCategory").value,
-    description:document.getElementById("activityDescription").value.trim()||null,
-    activity_date:document.getElementById("activityDate").value||null,
-    location:document.getElementById("activityLocation").value.trim()||null,
-    budget_amount:Number(document.getElementById("activityBudget").value),
-    status:document.getElementById("activityStatus").value,
-    created_by:currentUser.id
+  const id = byId("activityId").value;
+  const payload = {
+    title: byId("activityTitle").value.trim(),
+    activity_type: byId("activityType").value,
+    activity_date: byId("activityDate").value,
+    location: byId("activityLocation").value.trim() || null,
+    status: byId("activityStatus").value,
+    description: byId("activityDescription").value.trim() || null
   };
 
-  try{
-    const {error}=await db.from("welfare_activities").insert(record);
-    if(error)throw error;
-
-    showMessage("activityMessage","Welfare activity created successfully.");
-    event.target.reset();
-    await loadActivities();
-    await loadFinance();
-
-  }catch(error){
-    console.error("Create activity:",error);
-    showMessage("activityMessage","Unable to save activity: "+error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Save activity";
+  let result;
+  if (id) {
+    result = await db.from("welfare_activities").update(payload).eq("id", id);
+  } else {
+    payload.created_by = currentUser.id;
+    result = await db.from("welfare_activities").insert(payload);
   }
-});
 
-async function editActivity(activityId){
-  const activity=activityData.find(item=>item.id===activityId);
-  if(!activity)return;
-
-  const title=prompt("Activity title:",activity.title);
-  if(title===null)return;
-
-  const budget=prompt("Budget amount (MWK):",activity.budget_amount);
-  if(budget===null)return;
-
-  if(!title.trim()||!Number.isFinite(Number(budget))||Number(budget)<0){
-    alert("Please enter a valid title and budget.");
+  if (result.error) {
+    notify("Could not save activity: " + result.error.message);
     return;
   }
 
-  const description=prompt("Activity description:",activity.description||"");
-  if(description===null)return;
-
-  const location=prompt("Activity location:",activity.location||"");
-  if(location===null)return;
-
-  const status=prompt("Status (draft, published, ongoing, completed, closed):",activity.status);
-  if(status===null)return;
-
-  const allowed=["draft","published","ongoing","completed","closed"];
-  if(!allowed.includes(status.toLowerCase())){
-    alert("Invalid activity status.");
-    return;
-  }
-
-  try{
-    const {error}=await db.from("welfare_activities")
-      .update({
-        title:title.trim(),
-        budget_amount:Number(budget),
-        description:description.trim()||null,
-        location:location.trim()||null,
-        status:status.toLowerCase()
-      })
-      .eq("id",activityId);
-
-    if(error)throw error;
-
-    alert("Activity updated successfully.");
-    await loadActivities();
-    await loadFinance();
-
-  }catch(error){
-    console.error("Update activity:",error);
-    alert("Unable to update activity: "+error.message);
-  }
-}
-
-function shareActivity(activityId){
-  const activity=activityData.find(item=>item.id===activityId);
-  if(!activity)return;
-
-  const message=
-`ZOMBA WELFARE MANAGEMENT
-Together, we care.
-
-Welfare Activity: ${activity.title}
-Category: ${activity.category}
-Date: ${activity.activity_date||"To be announced"}
-Location: ${activity.location||"To be announced"}
-
-${activity.description||""}
-
-Status: ${activity.status}`;
-
-  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
-}
-
-function populateActivitySelect(){
-  const select=document.getElementById("expenseActivity");
-  const previous=select.value;
-
-  select.innerHTML='<option value="">Select activity</option>';
-
-  activityData.forEach(activity=>{
-    const option=document.createElement("option");
-    option.value=activity.id;
-    option.textContent=activity.title+" ("+activity.status+")";
-    select.appendChild(option);
-  });
-
-  if(previous && activityData.some(item=>item.id===previous)){
-    select.value=previous;
-  }
-}
-
-/* ==========================================
-   EXPENDITURE
-========================================== */
-async function loadExpenseData(){
-  const {data,error}=await db
-    .from("welfare_expenses")
-    .select("*")
-    .order("expense_date",{ascending:false});
-
-  if(error){
-    console.error("Expense records:",error);
-    expenseData=[];
-  }else{
-    expenseData=data||[];
-  }
-
-  renderExpenses();
-  renderActivities();
-  updateFinanceTotals();
-}
-
-async function loadFinance(){
+  notify("Activity saved successfully.");
+  resetActivityForm();
   await loadActivities();
-}
-
-document.getElementById("expenseForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const button=document.getElementById("saveExpenseBtn");
-  button.disabled=true;
-  button.textContent="Saving...";
-
-  const record={
-    activity_id:document.getElementById("expenseActivity").value,
-    expense_date:document.getElementById("expenseDate").value,
-    description:document.getElementById("expenseDescription").value.trim(),
-    amount:Number(document.getElementById("expenseAmount").value),
-    paid_to:document.getElementById("expensePaidTo").value.trim()||null,
-    receipt_reference:document.getElementById("expenseReceipt").value.trim()||null,
-    recorded_by:currentUser.id
-  };
-
-  try{
-    if(!record.activity_id)throw new Error("Please select a welfare activity.");
-    if(!record.description)throw new Error("Please enter an expense description.");
-    if(!Number.isFinite(record.amount)||record.amount<=0)throw new Error("Enter a valid expense amount.");
-
-    const {error}=await db.from("welfare_expenses").insert(record);
-    if(error)throw error;
-
-    showMessage("expenseMessage","Expenditure recorded successfully.");
-    event.target.reset();
-
-    await loadExpenseData();
-
-  }catch(error){
-    console.error("Save expenditure:",error);
-    showMessage("expenseMessage","Unable to record expenditure: "+error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Save expenditure";
-  }
 });
 
-function renderExpenses(){
-  const body=document.getElementById("expenseRows");
+function populateActivitySelect() {
+  byId("expenseActivity").innerHTML =
+    `<option value="">Select activity</option>` +
+    activities.map(item => `<option value="${esc(item.id)}">${esc(item.title)}</option>`).join("");
+}
 
-  if(!expenseData.length){
-    body.innerHTML='<tr><td colspan="6" class="empty">No expenditure records found.</td></tr>';
+async function loadFinance() {
+  const { data, error } = await db
+    .from("welfare_expenses")
+    .select("*, welfare_activities(title)")
+    .order("expense_date", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    notify("Could not load expenses: " + error.message);
     return;
   }
 
-  body.innerHTML=expenseData.map(expense=>{
-    const activity=activityData.find(item=>item.id===expense.activity_id);
-
-    return `
-      <tr>
-        <td>${safe(activity?.title||"Activity")}</td>
-        <td>${dateText(expense.expense_date)}</td>
-        <td>${safe(expense.description)}</td>
-        <td>${safe(expense.paid_to||"—")}</td>
-        <td class="amount">${money(expense.amount)}</td>
-        <td>${safe(expense.receipt_reference||"—")}</td>
-      </tr>
-    `;
-  }).join("");
+  expenses = data || [];
+  renderExpenses();
 }
 
-function updateFinanceTotals(){
-  const budget=activityData.reduce((sum,item)=>sum+Number(item.budget_amount||0),0);
-  const spent=expenseData.reduce((sum,item)=>sum+Number(item.amount||0),0);
+function renderExpenses() {
+  const total = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  byId("totalExpenses").textContent = money(total);
+  byId("expenseCount").textContent = expenses.length;
 
-  document.getElementById("financeBudget").textContent=money(budget);
-  document.getElementById("financeSpent").textContent=money(spent);
-  document.getElementById("financeRemaining").textContent=money(budget-spent);
-  document.getElementById("expenseCount").textContent=expenseData.length;
-  document.getElementById("reportExpenses").textContent=money(spent);
+  byId("expensesTable").innerHTML = expenses.map(item => `
+    <tr>
+      <td>${esc(item.expense_date || "-")}</td>
+      <td>${esc(item.welfare_activities?.title || "-")}</td>
+      <td>${esc(item.description || "-")}</td>
+      <td>${esc(item.paid_to || "-")}</td>
+      <td>${money(item.amount)}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>`;
 }
 
-/* ==========================================
-   AUTH STATE
-========================================== */
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    window.location.replace("index.html");
+byId("expenseDate").value = today();
+
+byId("expenseForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const payload = {
+    activity_id: byId("expenseActivity").value,
+    expense_date: byId("expenseDate").value,
+    amount: Number(byId("expenseAmount").value),
+    description: byId("expenseDescription").value.trim(),
+    recorded_by: currentUser.id
+  };
+
+  if (!payload.activity_id || payload.amount <= 0) {
+    notify("Select an activity and enter a valid amount.");
+    return;
   }
+
+  const { error } = await db.from("welfare_expenses").insert(payload);
+  if (error) {
+    notify("Could not save expense: " + error.message);
+    return;
+  }
+
+  notify("Expense recorded successfully.");
+  byId("expenseForm").reset();
+  byId("expenseDate").value = today();
+  await loadFinance();
 });
 
-/* ==========================================
-   START APPLICATION
-========================================== */
+function updateDashboard() {
+  const month = currentMonth();
+  const rows = contributions.filter(item => obligationMonth(item) === month);
+  const paid = rows.filter(item =>
+    item.status === "paid" || paidAmount(item) >= Number(item.amount_due || MONTHLY_AMOUNT)
+  ).length;
+  const unpaid = rows.length - paid;
+
+  byId("dashboardContributionSummary").innerHTML = `
+    <p>Current month: <strong>${esc(month)}</strong></p>
+    <p>Paid obligations: <strong>${paid}</strong></p>
+    <p>Outstanding obligations: <strong>${unpaid}</strong></p>
+    <p>Expected contributions: <strong>${money(rows.length * MONTHLY_AMOUNT)}</strong></p>
+  `;
+}
+
+function loadReport() {
+  const month = byId("reportMonth").value;
+  if (!month) return notify("Select a month.");
+
+  const rows = contributions.filter(item => obligationMonth(item) === month);
+  const paidRows = rows.filter(item =>
+    item.status === "paid" || paidAmount(item) >= Number(item.amount_due || MONTHLY_AMOUNT)
+  );
+  const outstanding = rows.length - paidRows.length;
+  const collected = paidRows.reduce((sum, item) => sum + paidAmount(item), 0);
+  const expected = rows.reduce((sum, item) => sum + Number(item.amount_due || MONTHLY_AMOUNT), 0);
+
+  byId("reportOutput").innerHTML = `
+    <h3>Contribution Report: ${esc(month)}</h3>
+    <p>Total obligations: <strong>${rows.length}</strong></p>
+    <p>Paid: <strong>${paidRows.length}</strong></p>
+    <p>Unpaid: <strong>${outstanding}</strong></p>
+    <p>Expected: <strong>${money(expected)}</strong></p>
+    <p>Collected: <strong>${money(collected)}</strong></p>
+    <p>Outstanding: <strong>${money(Math.max(0, expected - collected))}</strong></p>
+  `;
+}
+
+function printReport() {
+  const content = byId("reportOutput").innerHTML;
+  if (!content) return notify("Generate a report first.");
+  const win = window.open("", "_blank");
+  win.document.write(`<html><head><title>Welfare Report</title></head><body>${content}</body></html>`);
+  win.document.close();
+  win.print();
+}
+
 initialise();
 </script>
-
 </body>
 </html>
