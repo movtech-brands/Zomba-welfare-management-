@@ -2,1108 +2,665 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2E7382">
-  <title>Zomba Welfare Management</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2E7382">
+<title>Zomba Welfare Management</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    :root {
-      --primary: #2E7382;
-      --primary-dark: #205866;
-      --light: #F4F4F4;
-      --white: #FFFFFF;
-      --text: #333333;
-      --muted: #849199;
-      --border: #e9edef;
-      --green: #23966b;
-      --red: #d95353;
-      --sidebar: #183b45;
-    }
+<style>
+:root {
+  --primary: #2E7382;
+  --primary-dark: #205866;
+  --light: #F4F4F4;
+  --white: #fff;
+  --text: #333;
+  --muted: #849199;
+  --border: #e9edef;
+  --green: #23966b;
+  --sidebar: #183b45;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: var(--light);
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
 
-    .page {
-      width: 100%;
-      max-width: 420px;
-    }
+header {
+  background: var(--primary);
+  color: white;
+  padding: 22px;
+}
 
-    .brand {
-      text-align: center;
-      margin-bottom: 25px;
-    }
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+}
 
-    .brand-mark {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary);
-      color: white;
-      border-radius: 17px;
-      font-size: 25px;
-      font-weight: 700;
-      box-shadow: 0 7px 18px rgba(46, 115, 130, 0.18);
-    }
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
 
-    .brand h1 {
-      color: var(--sidebar);
-      font-size: 23px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
+.tagline {
+  font-size: 13px;
+  margin-top: 5px;
+  opacity: .9;
+}
 
-    .brand p {
-      color: var(--muted);
-      font-size: 13px;
-    }
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 18px;
+  flex: 1;
+}
 
-    .card {
-      background: var(--white);
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      box-shadow: 0 12px 35px rgba(24, 59, 69, 0.07);
-    }
+.welcome {
+  text-align: center;
+  margin-bottom: 28px;
+}
 
-    .card-heading {
-      margin-bottom: 23px;
-    }
+.welcome h1 {
+  margin: 0 0 9px;
+  font-size: 27px;
+}
 
-    .card-heading h2 {
-      font-size: 21px;
-      color: var(--sidebar);
-      margin-bottom: 7px;
-    }
+.welcome p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
 
-    .card-heading p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
+.auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  max-width: 850px;
+  margin: auto;
+}
 
-    .form-group {
-      margin-bottom: 17px;
-    }
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.035);
+}
 
-    label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #45545a;
-    }
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: var(--primary-dark);
+}
 
-    input {
-      width: 100%;
-      height: 46px;
-      padding: 0 13px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
 
-    input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(46, 115, 130, 0.10);
-    }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 15px 0 6px;
+}
 
-    button {
-      width: 100%;
-      min-height: 46px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: white;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dfe2;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
 
-    button:hover {
-      background: var(--primary-dark);
-    }
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(46,115,130,.10);
+}
 
-    button:active {
-      transform: scale(0.99);
-    }
+button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 20px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
 
-    button:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+button:hover {
+  background: var(--primary-dark);
+}
 
-    .secondary-button {
-      background: var(--sidebar);
-    }
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
 
-    .secondary-button:hover {
-      background: #102d35;
-    }
+.status {
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 
-    .form-footer {
-      text-align: center;
-      margin-top: 21px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+.status.good {
+  background: #eaf5ef;
+  color: #176b45;
+}
 
-    .text-link {
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
+.status.bad {
+  background: #fff0ef;
+  color: #a23b36;
+}
 
-    .text-link:hover {
-      text-decoration: underline;
-    }
+.hidden {
+  display: none !important;
+}
 
-    .forgot-link {
-      display: block;
-      text-align: right;
-      margin-top: -5px;
-      margin-bottom: 18px;
-      font-size: 12px;
-    }
+.auth-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 22px;
+}
 
-    .message {
-      display: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 17px;
-    }
+footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
 
-    .message.success {
-      display: block;
-      background: #eaf7f0;
-      color: #18734e;
-      border: 1px solid #ccebd9;
-    }
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
 
-    .message.error {
-      display: block;
-      background: #fff0f0;
-      color: #b83b3b;
-      border: 1px solid #f2d0d0;
-    }
+.loader-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
 
-    .message.info {
-      display: block;
-      background: #edf5f7;
-      color: #285f6b;
-      border: 1px solid #d3e7eb;
-    }
+.loader-text {
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 14px;
+}
 
-    .hidden {
-      display: none !important;
-    }
+.spinner {
+  width: 25px;
+  height: 25px;
+  border: 3px solid #e3edef;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin-top: 17px;
+}
 
-    .page-footer {
-      text-align: center;
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 11px;
-    }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 
-    /* Loading screen */
+@media(max-width:700px) {
+  main {
+    padding: 25px 14px;
+  }
 
-    .loader-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--sidebar);
-      color: white;
-      transition: opacity 0.3s ease;
-    }
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
 
-    .loader-logo {
-      width: 62px;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 17px;
-      background: var(--primary);
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 17px;
-    }
+  .card {
+    padding: 21px;
+  }
 
-    .loader-screen h2 {
-      font-size: 19px;
-      margin-bottom: 7px;
-    }
-
-    .loader-screen p {
-      font-size: 12px;
-      color: #c5d4d8;
-    }
-
-    .spinner {
-      width: 25px;
-      height: 25px;
-      border: 3px solid rgba(255,255,255,0.25);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin-top: 22px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 16px;
-      }
-
-      .card {
-        padding: 24px 20px;
-      }
-
-      .brand h1 {
-        font-size: 21px;
-      }
-    }
-  </style>
+  .welcome h1 {
+    font-size: 23px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Initial loading screen -->
-  <div class="loader-screen" id="loaderScreen">
-    <div class="loader-logo">Z</div>
-    <h2>Zomba Welfare Management</h2>
-    <p>Together, we care.</p>
-    <div class="spinner"></div>
+<!-- LOADING SCREEN -->
+<div class="loader-screen hidden" id="loader">
+  <div class="loader-logo">ZW</div>
+  <div class="loader-text">Zomba Welfare Management</div>
+  <div class="spinner"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Zomba Welfare Management</div>
+    <div class="tagline">Together, we care.</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="welcome">
+    <h1>Welcome</h1>
+    <p>Supporting one another through care, unity and collective responsibility.</p>
   </div>
 
-  <main class="page">
+  <div class="auth-container" id="authContainer">
 
-    <header class="brand">
-      <div class="brand-mark">Z</div>
-      <h1>Zomba Welfare Management</h1>
-      <p>Together, we care.</p>
-    </header>
-
+    <!-- SIGN IN -->
     <section class="card">
+      <h2>Sign in</h2>
+      <p>Access your welfare management account.</p>
 
-      <!-- LOGIN -->
-      <div id="loginSection">
-        <div class="card-heading">
-          <h2>Welcome back</h2>
-          <p>Sign in to access your welfare account.</p>
-        </div>
+      <form id="loginForm">
 
-        <div id="loginMessage" class="message"></div>
+        <label for="loginEmail">Email address</label>
+        <input
+          id="loginEmail"
+          type="email"
+          autocomplete="email"
+          placeholder="Enter your email"
+          required
+        >
 
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="loginEmail">Email address</label>
-            <input
-              type="email"
-              id="loginEmail"
-              placeholder="Enter your email"
-              autocomplete="email"
-              required
-            >
-          </div>
+        <label for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        >
 
-          <div class="form-group">
-            <label for="loginPassword">Password</label>
-            <input
-              type="password"
-              id="loginPassword"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-            >
-          </div>
+        <button type="submit" id="loginButton">
+          Sign in
+        </button>
 
-          <a
-            class="text-link forgot-link"
-            id="showForgotPassword"
-            href="#"
-          >Forgot password?</a>
-
-          <button type="submit" id="loginButton">
-            Sign In
-          </button>
-        </form>
-
-        <div class="form-footer">
-          Don't have an account?
-          <a class="text-link" id="showRegister" href="#">Create account</a>
-        </div>
-      </div>
-
-      <!-- REGISTRATION -->
-      <div id="registerSection" class="hidden">
-        <div class="card-heading">
-          <h2>Create account</h2>
-          <p>Register to become a member of the welfare group.</p>
-        </div>
-
-        <div id="registerMessage" class="message"></div>
-
-        <form id="registerForm">
-          <div class="form-group">
-            <label for="registerName">Full name</label>
-            <input
-              type="text"
-              id="registerName"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="registerPhone">Phone number</label>
-            <input
-              type="tel"
-              id="registerPhone"
-              placeholder="Enter your phone number"
-              autocomplete="tel"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="registerEmail">Email address</label>
-            <input
-              type="email"
-              id="registerEmail"
-              placeholder="Enter your email"
-              autocomplete="email"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="registerPassword">Password</label>
-            <input
-              type="password"
-              id="registerPassword"
-              placeholder="Create a password"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="confirmPassword">Confirm password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder="Confirm your password"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-          </div>
-
-          <button type="submit" id="registerButton">
-            Create Account
-          </button>
-        </form>
-
-        <div class="form-footer">
-          Already have an account?
-          <a class="text-link" id="showLoginFromRegister" href="#">Sign in</a>
-        </div>
-      </div>
-
-      <!-- FORGOT PASSWORD -->
-      <div id="forgotSection" class="hidden">
-        <div class="card-heading">
-          <h2>Reset your password</h2>
-          <p>Enter your registered email address. We will send you a password reset link.</p>
-        </div>
-
-        <div id="forgotMessage" class="message"></div>
-
-        <form id="forgotForm">
-          <div class="form-group">
-            <label for="forgotEmail">Email address</label>
-            <input
-              type="email"
-              id="forgotEmail"
-              placeholder="Enter your registered email"
-              autocomplete="email"
-              required
-            >
-          </div>
-
-          <button type="submit" id="forgotButton">
-            Send Reset Link
-          </button>
-        </form>
-
-        <div class="form-footer">
-          <a class="text-link" id="backToLoginFromForgot" href="#">Back to sign in</a>
-        </div>
-      </div>
-
-      <!-- SET NEW PASSWORD -->
-      <div id="resetSection" class="hidden">
-        <div class="card-heading">
-          <h2>Create a new password</h2>
-          <p>Enter and confirm your new password below.</p>
-        </div>
-
-        <div id="resetMessage" class="message"></div>
-
-        <form id="resetForm">
-          <div class="form-group">
-            <label for="newPassword">New password</label>
-            <input
-              type="password"
-              id="newPassword"
-              placeholder="Enter your new password"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="confirmNewPassword">Confirm new password</label>
-            <input
-              type="password"
-              id="confirmNewPassword"
-              placeholder="Confirm your new password"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-          </div>
-
-          <button type="submit" id="resetButton">
-            Update Password
-          </button>
-        </form>
-      </div>
-
+      </form>
     </section>
 
-    <footer class="page-footer">
-      Zomba Welfare Management · Together, we care.
-    </footer>
+    <!-- REGISTRATION -->
+    <section class="card">
+      <h2>Create an account</h2>
+      <p>Register to become a member of the welfare group.</p>
 
-  </main>
+      <form id="signupForm">
 
-  <script>
-    // ==========================================
-    // SUPABASE CONFIGURATION
-    // ==========================================
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
 
-    const SUPABASE_URL = "https://emmdhxlcqbvpvpjsmshz.supabase.co";
+        <label for="phoneNumber">Phone number</label>
+        <input
+          id="phoneNumber"
+          type="tel"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+        >
 
-    const SUPABASE_KEY = "sb_publishable_Lu_e6XN9ZeXfQCPP5VkXqQ_jY6ceXzm";
+        <label for="signupEmail">Personal email</label>
+        <input
+          id="signupEmail"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY,
-      {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true,
-          flowType: "pkce"
-        }
-      }
+        <label for="signupPassword">Password</label>
+        <input
+          id="signupPassword"
+          type="password"
+          placeholder="At least 8 characters"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit" id="signupButton">
+          Create account
+        </button>
+
+      </form>
+    </section>
+
+  </div>
+
+  <div id="authMessage" class="status hidden"></div>
+
+  <div class="auth-note">
+    Your account information is securely managed through the welfare system.
+  </div>
+
+</main>
+
+<footer>
+  Zomba Welfare Management · Together, we care.
+</footer>
+
+<script>
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+  "https://emmdhxlcqbvpvpjsmshz.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Lu_e6XN9ZeXfQCPP5VkXqQ_jY6ceXzm";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+
+/* ELEMENTS */
+
+const $ = id => document.getElementById(id);
+
+let redirecting = false;
+
+
+/* MESSAGES */
+
+function showMessage(message, type = "good") {
+  const box = $("authMessage");
+
+  box.textContent = message;
+  box.className = "status " + type;
+  box.classList.remove("hidden");
+}
+
+function clearMessage() {
+  $("authMessage").textContent = "";
+  $("authMessage").classList.add("hidden");
+}
+
+
+/* LOADER */
+
+function showLoader(show = true) {
+  $("loader").classList.toggle("hidden", !show);
+}
+
+
+/* ROLE-BASED REDIRECTION */
+
+async function redirectUser(user) {
+
+  if (!user || redirecting) return;
+
+  redirecting = true;
+  showLoader(true);
+
+  try {
+
+    const { data, error } = await db
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data || !data.role) {
+      redirecting = false;
+      showLoader(false);
+
+      showMessage(
+        "Your account role could not be identified. Please contact the welfare administrator.",
+        "bad"
+      );
+
+      return;
+    }
+
+    const role = String(data.role).toLowerCase();
+
+    if (role === "admin") {
+      window.location.replace("admin.html");
+      return;
+    }
+
+    if (role === "member") {
+      window.location.replace("member.html");
+      return;
+    }
+
+    redirecting = false;
+    showLoader(false);
+
+    showMessage(
+      "Your account has an unrecognised role. Please contact the administrator.",
+      "bad"
     );
 
+  } catch (error) {
 
-    // ==========================================
-    // PAGE ELEMENTS
-    // ==========================================
+    console.error("Role verification error:", error);
 
-    const loaderScreen = document.getElementById("loaderScreen");
+    redirecting = false;
+    showLoader(false);
 
-    const loginSection = document.getElementById("loginSection");
-    const registerSection = document.getElementById("registerSection");
-    const forgotSection = document.getElementById("forgotSection");
-    const resetSection = document.getElementById("resetSection");
-
-
-    // ==========================================
-    // GENERAL HELPERS
-    // ==========================================
-
-    function hideLoader() {
-      loaderScreen.classList.add("hidden");
-    }
-
-    function showLoader() {
-      loaderScreen.classList.remove("hidden");
-    }
-
-    function showSection(section) {
-      loginSection.classList.add("hidden");
-      registerSection.classList.add("hidden");
-      forgotSection.classList.add("hidden");
-      resetSection.classList.add("hidden");
-
-      section.classList.remove("hidden");
-      clearMessages();
-    }
-
-    function clearMessages() {
-      document.querySelectorAll(".message").forEach(message => {
-        message.textContent = "";
-        message.className = "message";
-      });
-    }
-
-    function showMessage(elementId, message, type = "info") {
-      const element = document.getElementById(elementId);
-
-      element.textContent = message;
-      element.className = "message " + type;
-    }
-
-    function setButtonLoading(buttonId, loading, loadingText, normalText) {
-      const button = document.getElementById(buttonId);
-
-      button.disabled = loading;
-      button.textContent = loading ? loadingText : normalText;
-    }
-
-    function getFriendlyError(error) {
-      const message = error?.message || "Something went wrong. Please try again.";
-
-      if (message.toLowerCase().includes("invalid login credentials")) {
-        return "Incorrect email address or password.";
-      }
-
-      if (message.toLowerCase().includes("email not confirmed")) {
-        return "Please verify your email address before signing in.";
-      }
-
-      if (message.toLowerCase().includes("user already registered")) {
-        return "An account with this email address already exists.";
-      }
-
-      if (message.toLowerCase().includes("password should be")) {
-        return "Your password must meet the minimum password requirements.";
-      }
-
-      return message;
-    }
+    showMessage(
+      error.message || "Unable to verify your account role.",
+      "bad"
+    );
+  }
+}
 
 
-    // ==========================================
-    // NAVIGATION BETWEEN FORMS
-    // ==========================================
+/* LOGIN */
 
-    document.getElementById("showRegister").addEventListener("click", event => {
-      event.preventDefault();
-      showSection(registerSection);
+$("loginForm").addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+  clearMessage();
+
+  const button = $("loginButton");
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  try {
+
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
     });
 
-    document.getElementById("showLoginFromRegister").addEventListener("click", event => {
-      event.preventDefault();
-      showSection(loginSection);
+    if (error) throw error;
+
+    await redirectUser(data.user);
+
+  } catch (error) {
+
+    showLoader(false);
+
+    showMessage(
+      error.message || "Unable to sign in. Please try again.",
+      "bad"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+
+});
+
+
+/* MEMBER REGISTRATION */
+
+$("signupForm").addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+  clearMessage();
+
+  const button = $("signupButton");
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+
+    const fullName = $("fullName").value.trim();
+    const phoneNumber = $("phoneNumber").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+
+    const { data, error } = await db.auth.signUp({
+
+      email,
+      password,
+
+      options: {
+        data: {
+          full_name: fullName,
+          phone_number: phoneNumber
+        }
+      }
+
     });
 
-    document.getElementById("showForgotPassword").addEventListener("click", event => {
-      event.preventDefault();
+    if (error) throw error;
 
-      const loginEmail = document.getElementById("loginEmail").value.trim();
+    if (data.session && data.user) {
 
-      document.getElementById("forgotEmail").value = loginEmail;
+      await redirectUser(data.user);
 
-      showSection(forgotSection);
-    });
+    } else {
 
-    document.getElementById("backToLoginFromForgot").addEventListener("click", event => {
-      event.preventDefault();
-      showSection(loginSection);
-    });
-
-
-    // ==========================================
-    // ROLE-BASED REDIRECTION
-    // ==========================================
-
-    async function redirectByRole(user) {
-      if (!user || !user.id) {
-        hideLoader();
-        return;
-      }
-
-      showLoader();
-
-      try {
-        const { data: roleRecord, error } = await db
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", user.id)
-          .maybeSingle();
-
-        if (error) {
-          throw error;
-        }
-
-        if (!roleRecord || !roleRecord.role) {
-          await db.auth.signOut();
-
-          showSection(loginSection);
-
-          showMessage(
-            "loginMessage",
-            "Your account role has not been configured. Please contact the welfare administrator.",
-            "error"
-          );
-
-          hideLoader();
-          return;
-        }
-
-        const role = String(roleRecord.role).toLowerCase();
-
-        if (role === "admin") {
-          window.location.replace("admin.html");
-          return;
-        }
-
-        if (role === "member") {
-          window.location.replace("member.html");
-          return;
-        }
-
-        await db.auth.signOut();
-
-        showSection(loginSection);
-
-        showMessage(
-          "loginMessage",
-          "Your account has an unsupported role. Please contact the welfare administrator.",
-          "error"
-        );
-
-        hideLoader();
-
-      } catch (error) {
-        console.error("Role verification error:", error);
-
-        showSection(loginSection);
-
-        showMessage(
-          "loginMessage",
-          "We could not verify your account role. Please try again or contact the administrator.",
-          "error"
-        );
-
-        hideLoader();
-      }
-    }
-
-
-    // ==========================================
-    // LOGIN
-    // ==========================================
-
-    document.getElementById("loginForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      clearMessages();
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      if (!email || !password) {
-        showMessage("loginMessage", "Please enter your email and password.", "error");
-        return;
-      }
-
-      setButtonLoading("loginButton", true, "Signing in...", "Sign In");
-
-      try {
-        const { data, error } = await db.auth.signInWithPassword({
-          email,
-          password
-        });
-
-        if (error) {
-          throw error;
-        }
-
-        if (!data.user) {
-          throw new Error("We could not retrieve your account details.");
-        }
-
-        await redirectByRole(data.user);
-
-      } catch (error) {
-        console.error("Login error:", error);
-
-        showMessage(
-          "loginMessage",
-          getFriendlyError(error),
-          "error"
-        );
-
-        hideLoader();
-
-      } finally {
-        setButtonLoading("loginButton", false, "Signing in...", "Sign In");
-      }
-    });
-
-
-    // ==========================================
-    // REGISTRATION
-    // ==========================================
-
-    document.getElementById("registerForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      clearMessages();
-
-      const fullName = document.getElementById("registerName").value.trim();
-      const phone = document.getElementById("registerPhone").value.trim();
-      const email = document.getElementById("registerEmail").value.trim();
-      const password = document.getElementById("registerPassword").value;
-      const confirmPassword = document.getElementById("confirmPassword").value;
-
-      if (!fullName || !phone || !email || !password || !confirmPassword) {
-        showMessage("registerMessage", "Please complete all fields.", "error");
-        return;
-      }
-
-      if (password.length < 8) {
-        showMessage(
-          "registerMessage",
-          "Your password must contain at least 8 characters.",
-          "error"
-        );
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        showMessage(
-          "registerMessage",
-          "The passwords do not match.",
-          "error"
-        );
-        return;
-      }
-
-      setButtonLoading(
-        "registerButton",
-        true,
-        "Creating account...",
-        "Create Account"
+      showMessage(
+        "Your account has been created. Please check your email for the verification link. After verifying your email, return here and sign in.",
+        "good"
       );
 
-      try {
-        const { data, error } = await db.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-              phone: phone
-            },
-            emailRedirectTo: window.location.origin + "/index.html"
-          }
-        });
-
-        if (error) {
-          throw error;
-        }
-
-        if (data.session && data.user) {
-          showMessage(
-            "registerMessage",
-            "Your account has been created. We are checking your account access.",
-            "success"
-          );
-
-          await redirectByRole(data.user);
-
-        } else {
-          showMessage(
-            "registerMessage",
-            "Registration successful. Please check your email and click the verification link before signing in.",
-            "success"
-          );
-
-          document.getElementById("registerForm").reset();
-        }
-
-      } catch (error) {
-        console.error("Registration error:", error);
-
-        showMessage(
-          "registerMessage",
-          getFriendlyError(error),
-          "error"
-        );
-
-      } finally {
-        setButtonLoading(
-          "registerButton",
-          false,
-          "Creating account...",
-          "Create Account"
-        );
-      }
-    });
-
-
-    // ==========================================
-    // FORGOT PASSWORD
-    // ==========================================
-
-    document.getElementById("forgotForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      clearMessages();
-
-      const email = document.getElementById("forgotEmail").value.trim();
-
-      if (!email) {
-        showMessage("forgotMessage", "Please enter your email address.", "error");
-        return;
-      }
-
-      setButtonLoading(
-        "forgotButton",
-        true,
-        "Sending...",
-        "Send Reset Link"
-      );
-
-      try {
-        const { error } = await db.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/index.html"
-        });
-
-        if (error) {
-          throw error;
-        }
-
-        showMessage(
-          "forgotMessage",
-          "If an account exists with that email, a password reset link will be sent. Please check your inbox.",
-          "success"
-        );
-
-      } catch (error) {
-        console.error("Password reset request error:", error);
-
-        showMessage(
-          "forgotMessage",
-          getFriendlyError(error),
-          "error"
-        );
-
-      } finally {
-        setButtonLoading(
-          "forgotButton",
-          false,
-          "Sending...",
-          "Send Reset Link"
-        );
-      }
-    });
-
-
-    // ==========================================
-    // PASSWORD RECOVERY SESSION
-    // ==========================================
-
-    let passwordRecoveryMode = false;
-
-    document.getElementById("resetForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      clearMessages();
-
-      const newPassword = document.getElementById("newPassword").value;
-      const confirmNewPassword = document.getElementById("confirmNewPassword").value;
-
-      if (newPassword.length < 8) {
-        showMessage(
-          "resetMessage",
-          "Your new password must contain at least 8 characters.",
-          "error"
-        );
-        return;
-      }
-
-      if (newPassword !== confirmNewPassword) {
-        showMessage(
-          "resetMessage",
-          "The passwords do not match.",
-          "error"
-        );
-        return;
-      }
-
-      setButtonLoading(
-        "resetButton",
-        true,
-        "Updating password...",
-        "Update Password"
-      );
-
-      try {
-        const { error } = await db.auth.updateUser({
-          password: newPassword
-        });
-
-        if (error) {
-          throw error;
-        }
-
-        passwordRecoveryMode = false;
-
-        showMessage(
-          "resetMessage",
-          "Your password has been updated successfully. You can now sign in with your new password.",
-          "success"
-        );
-
-        document.getElementById("resetForm").reset();
-
-        await db.auth.signOut();
-
-        setTimeout(() => {
-          showSection(loginSection);
-        }, 1800);
-
-      } catch (error) {
-        console.error("Password update error:", error);
-
-        showMessage(
-          "resetMessage",
-          getFriendlyError(error),
-          "error"
-        );
-
-      } finally {
-        setButtonLoading(
-          "resetButton",
-          false,
-          "Updating password...",
-          "Update Password"
-        );
-      }
-    });
-
-
-    // ==========================================
-    // AUTHENTICATION STATE
-    // ==========================================
-
-    db.auth.onAuthStateChange(async (event, session) => {
-      if (event === "PASSWORD_RECOVERY") {
-        passwordRecoveryMode = true;
-        showSection(resetSection);
-        hideLoader();
-        return;
-      }
-
-      if (event === "SIGNED_OUT") {
-        if (!passwordRecoveryMode) {
-          showSection(loginSection);
-          hideLoader();
-        }
-      }
-    });
-
-
-    // ==========================================
-    // INITIAL SESSION CHECK
-    // ==========================================
-
-    async function initializeApp() {
-      try {
-        const { data, error } = await db.auth.getSession();
-
-        if (error) {
-          throw error;
-        }
-
-        const session = data.session;
-
-        // If Supabase returned a password recovery session,
-        // allow the user to set a new password.
-        const hash = window.location.hash || "";
-
-        if (
-          hash.includes("type=recovery") ||
-          passwordRecoveryMode
-        ) {
-          showSection(resetSection);
-          hideLoader();
-          return;
-        }
-
-        if (session && session.user) {
-          await redirectByRole(session.user);
-          return;
-        }
-
-        showSection(loginSection);
-        hideLoader();
-
-      } catch (error) {
-        console.error("Application initialization error:", error);
-
-        showSection(loginSection);
-
-        showMessage(
-          "loginMessage",
-          "We could not load your account session. Please sign in again.",
-          "error"
-        );
-
-        hideLoader();
-      }
+      $("signupForm").reset();
     }
 
-    initializeApp();
+  } catch (error) {
 
-  </script>
+    showMessage(
+      error.message || "Unable to create your account.",
+      "bad"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Create account";
+  }
+
+});
+
+
+/* CHECK EXISTING SESSION */
+
+async function initialise() {
+
+  showLoader(true);
+
+  try {
+
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session && data.session.user) {
+
+      await redirectUser(data.session.user);
+
+    } else {
+
+      showLoader(false);
+    }
+
+  } catch (error) {
+
+    console.error("Initialisation error:", error);
+
+    showLoader(false);
+
+    showMessage(
+      error.message || "Unable to connect to the welfare system.",
+      "bad"
+    );
+  }
+}
+
+
+/* AUTHENTICATION STATE */
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_IN" && session?.user && !redirecting) {
+
+    setTimeout(() => {
+      redirectUser(session.user);
+    }, 0);
+
+  }
+
+});
+
+
+/* START APPLICATION */
+
+initialise();
+
+</script>
 
 </body>
 </html>
