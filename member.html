@@ -95,12 +95,12 @@ button{cursor:pointer}
 .welcome-card p{margin:0;font-size:13px;opacity:.8;line-height:1.6}
 
 .stats-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;margin-bottom:24px
 }
 .stat-card{
   background:white;padding:22px;border:1px solid var(--border);
-  border-radius:13px;min-height:145px
+  border-radius:13px;min-height:140px;min-width:0
 }
 .stat-card.clickable{cursor:pointer;transition:.2s}
 .stat-card.clickable:hover{
@@ -108,8 +108,8 @@ button{cursor:pointer}
   box-shadow:0 5px 18px rgba(0,0,0,.05)
 }
 .stat-label{color:var(--muted);font-size:12px;margin-bottom:12px}
-.stat-value{font-size:25px;font-weight:800;color:var(--primary)}
-.stat-description{font-size:11px;color:var(--muted);margin-top:7px}
+.stat-value{font-size:23px;font-weight:800;color:var(--primary);overflow-wrap:anywhere}
+.stat-description{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
 .stat-action{font-size:11px;color:var(--green);font-weight:700;margin-top:12px}
 
 .section-title{margin:0 0 7px;font-size:21px;color:var(--primary)}
@@ -183,7 +183,8 @@ tr:last-child td{border-bottom:0}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 .overlay{display:none}
 
-@media(max-width:1000px){
+@media(max-width:1100px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .member-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:700px){
@@ -197,14 +198,17 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
   .topbar{height:64px;padding:0 15px}
   .menu-toggle{display:block}
   .content{padding:20px 14px}
-  .stats-grid{gap:10px}
-  .stat-card{padding:16px;min-height:135px}
-  .stat-value{font-size:21px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat-card{padding:15px;min-height:130px}
+  .stat-value{font-size:19px}
   .welcome-card{padding:22px}
   .welcome-card h1{font-size:20px}
   .panel{padding:16px}
   .member-grid,.activity-grid,.profile-details{grid-template-columns:1fr}
   .topbar-user span{display:none}
+}
+@media(max-width:360px){
+  .stats-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -297,17 +301,31 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
         </div>
 
         <div class="stat-card clickable" onclick="showSection('personal')">
-          <div class="stat-label">My Contributions Paid</div>
+          <div class="stat-label">Contributed This Month</div>
+          <div class="stat-value" id="myPaidThisMonth">MWK 0</div>
+          <div class="stat-description">Payments allocated to the current month</div>
+          <div class="stat-action">View contribution records →</div>
+        </div>
+
+        <div class="stat-card clickable" onclick="showSection('personal')">
+          <div class="stat-label">Total Contributed Since Dec 2026</div>
           <div class="stat-value" id="myPaid">MWK 0</div>
-          <div class="stat-description">Total amount recorded as paid</div>
-          <div class="stat-action">Click to view my contributions →</div>
+          <div class="stat-description">All contributions recorded from December 2026</div>
+          <div class="stat-action">View contribution history →</div>
         </div>
 
         <div class="stat-card clickable" onclick="showSection('personal')">
           <div class="stat-label">Outstanding Balance</div>
           <div class="stat-value" id="myOutstanding">MWK 0</div>
-          <div class="stat-description">My remaining contribution balance</div>
-          <div class="stat-action">Click to view my contributions →</div>
+          <div class="stat-description">Unpaid balance for current and previous months</div>
+          <div class="stat-action">View outstanding contributions →</div>
+        </div>
+
+        <div class="stat-card clickable" onclick="showSection('personal')">
+          <div class="stat-label">Expected Contribution</div>
+          <div class="stat-value" id="myExpected">MWK 7,000</div>
+          <div class="stat-description">Current monthly contribution plus previous outstanding balance</div>
+          <div class="stat-action">View contribution details →</div>
         </div>
 
         <div class="stat-card clickable" onclick="showSection('activities')">
@@ -329,7 +347,9 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
         <p style="font-size:13px;line-height:1.7;color:#7B898E;margin:0">
           Use the side menu to view registered members, check monthly
           contributions, review your personal contribution records and
-          stay informed about welfare activities.
+          stay informed about welfare activities. Future contribution
+          months are available for advance payment but are not counted
+          as outstanding balances.
         </p>
       </div>
 
@@ -403,25 +423,31 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
       <h1 class="section-title">My Contributions</h1>
       <p class="section-description">
         Review your monthly contribution obligations and payment records.
+        Future months are available for advance payment but are excluded
+        from your outstanding balance.
         For payment recording or corrections, contact the welfare administrator.
       </p>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Total Amount Due</div>
-          <div class="stat-value" id="personalDue">MWK 0</div>
+          <div class="stat-label">Expected Contribution</div>
+          <div class="stat-value" id="personalDue">MWK 7,000</div>
+          <div class="stat-description">Current month plus previous outstanding balance</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Total Amount Paid</div>
           <div class="stat-value" id="personalPaid">MWK 0</div>
+          <div class="stat-description">Contributions since December 2026</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Outstanding Balance</div>
           <div class="stat-value" id="personalBalance">MWK 0</div>
+          <div class="stat-description">Current and previous months only</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Paid Months</div>
           <div class="stat-value" id="personalPaidMonths">0</div>
+          <div class="stat-description">Fully paid months up to the current month</div>
         </div>
       </div>
 
@@ -429,7 +455,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
         <div class="panel-header">
           <div>
             <h2>My Monthly Records</h2>
-            <p>Your contribution history</p>
+            <p>Your contribution history, including advance payment months</p>
           </div>
         </div>
 
@@ -597,9 +623,11 @@ function formatDate(value){
 
 function statusClass(status){
   const value = String(status || "").toLowerCase();
+
   if(["paid","completed","active"].includes(value)) return "paid";
   if(["partial","pending"].includes(value)) return "partial";
   if(["unpaid","cancelled"].includes(value)) return "unpaid";
+
   return "other";
 }
 
@@ -622,10 +650,29 @@ function hideMessage(){
   $("pageMessage").classList.add("hidden");
 }
 
+/* Use Malawi local time for contribution month calculations. */
 function currentMonthValue(){
-  const now = new Date();
-  return now.getFullYear() + "-" +
-    String(now.getMonth()+1).padStart(2,"0");
+  const parts = new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Africa/Blantyre",
+    year:"numeric",
+    month:"2-digit"
+  }).formatToParts(new Date());
+
+  const year = parts.find(p=>p.type==="year").value;
+  const month = parts.find(p=>p.type==="month").value;
+
+  return `${year}-${month}`;
+}
+
+function monthStartFromValue(value){
+  return value + "-01";
+}
+
+function getMonthDifference(firstMonth,secondMonth){
+  const [y1,m1] = firstMonth.split("-").map(Number);
+  const [y2,m2] = secondMonth.split("-").map(Number);
+
+  return (y1-y2)*12 + (m1-m2);
 }
 
 
@@ -647,6 +694,7 @@ function showSection(sectionId){
   const button = document.querySelector(
     `.nav-button[data-section="${sectionId}"]`
   );
+
   if(button) button.classList.add("active");
 
   const headings = {
@@ -832,6 +880,84 @@ function renderMembers(){
 }
 
 
+/* CONTRIBUTION CALCULATIONS */
+
+function calculatePersonalTotals(){
+
+  const currentMonth = currentMonthValue();
+  const startMonth = "2026-12";
+
+  const validRecords = myContributions.filter(row=>
+    String(row.contribution_month || "").slice(0,7) >= startMonth
+  );
+
+  /* All actual payments allocated from December 2026 onward.
+     This includes advance payments assigned to future obligations. */
+  const totalPaid = validRecords.reduce(
+    (sum,row)=>sum+Number(row.amount_paid || 0),0
+  );
+
+  /* Payments allocated to the current month's obligation. */
+  const currentMonthRecord = validRecords.find(row=>
+    String(row.contribution_month).slice(0,7) === currentMonth
+  );
+
+  const paidThisMonth = currentMonthRecord
+    ? Number(currentMonthRecord.amount_paid || 0)
+    : 0;
+
+  /* Outstanding balances from current and previous months only.
+     Future months are deliberately excluded. */
+  const dueRecords = validRecords.filter(row=>
+    String(row.contribution_month).slice(0,7) <= currentMonth
+  );
+
+  const outstanding = dueRecords.reduce((sum,row)=>{
+    const due = Number(row.amount_due || 0);
+    const paid = Number(row.amount_paid || 0);
+
+    return sum + Math.max(0,due-paid);
+  },0);
+
+  /* Previous months' outstanding balance.
+     The current month's contribution is added separately. */
+  const previousRecords = dueRecords.filter(row=>
+    String(row.contribution_month).slice(0,7) < currentMonth
+  );
+
+  const previousOutstanding = previousRecords.reduce((sum,row)=>{
+    const due = Number(row.amount_due || 0);
+    const paid = Number(row.amount_paid || 0);
+
+    return sum + Math.max(0,due-paid);
+  },0);
+
+  /* Use the configured current month's base amount where available.
+     MWK 7,000 is the current agreed monthly contribution fallback. */
+  const monthlyContribution = currentMonthRecord
+    ? Number(currentMonthRecord.base_amount_due ?? 7000)
+    : 7000;
+
+  const expected = monthlyContribution + previousOutstanding;
+
+  const paidMonths = dueRecords.filter(row=>
+    Number(row.amount_due || 0) > 0 &&
+    Number(row.amount_paid || 0) >= Number(row.amount_due || 0)
+  ).length;
+
+  return {
+    currentMonth,
+    totalPaid,
+    paidThisMonth,
+    outstanding,
+    previousOutstanding,
+    monthlyContribution,
+    expected,
+    paidMonths
+  };
+}
+
+
 /* MY CONTRIBUTIONS */
 
 async function loadMyContributions(){
@@ -848,6 +974,7 @@ async function loadMyContributions(){
       status
     `)
     .eq("member_id",currentUser.id)
+    .gte("contribution_month","2026-12-01")
     .order("contribution_month",{ascending:false});
 
   if(error) throw error;
@@ -858,35 +985,39 @@ async function loadMyContributions(){
 
 function renderMyContributions(){
 
-  const due = myContributions.reduce(
-    (sum,row)=>sum+Number(row.amount_due || 0),0
-  );
+  const totals = calculatePersonalTotals();
 
-  const paid = myContributions.reduce(
-    (sum,row)=>sum+Number(row.amount_paid || 0),0
-  );
+  /* Dashboard statistics */
+  $("myPaidThisMonth").textContent = money(totals.paidThisMonth);
+  $("myPaid").textContent = money(totals.totalPaid);
+  $("myOutstanding").textContent = money(totals.outstanding);
+  $("myExpected").textContent = money(totals.expected);
 
-  const balance = Math.max(0,due-paid);
+  /* Personal contributions statistics */
+  $("personalDue").textContent = money(totals.expected);
+  $("personalPaid").textContent = money(totals.totalPaid);
+  $("personalBalance").textContent = money(totals.outstanding);
+  $("personalPaidMonths").textContent = totals.paidMonths;
 
-  const paidMonths = myContributions.filter(
-    row=>String(row.status).toLowerCase()==="paid"
-  ).length;
-
-  $("myPaid").textContent = money(paid);
-  $("myOutstanding").textContent = money(balance);
-
-  $("personalDue").textContent = money(due);
-  $("personalPaid").textContent = money(paid);
-  $("personalBalance").textContent = money(balance);
-  $("personalPaidMonths").textContent = paidMonths;
-
+  /* Monthly history */
   const rows = myContributions.map(row=>{
+
+    const month = String(row.contribution_month).slice(0,7);
+    const isFuture = month > totals.currentMonth;
 
     const base = Number(row.base_amount_due ?? row.amount_due ?? 0);
     const penalty = Number(row.penalty_amount_due || 0);
     const amountDue = Number(row.amount_due || 0);
     const amountPaid = Number(row.amount_paid || 0);
     const remaining = Math.max(0,amountDue-amountPaid);
+
+    let displayedBalance = money(remaining);
+    let displayedStatus = statusBadge(row.status);
+
+    if(isFuture){
+      displayedBalance = '<span style="color:#7B898E">Not due yet</span>';
+      displayedStatus = statusBadge("Upcoming");
+    }
 
     return `
       <tr>
@@ -895,8 +1026,8 @@ function renderMyContributions(){
         <td>${money(penalty)}</td>
         <td>${money(amountDue)}</td>
         <td>${money(amountPaid)}</td>
-        <td>${money(remaining)}</td>
-        <td>${statusBadge(row.status)}</td>
+        <td>${displayedBalance}</td>
+        <td>${displayedStatus}</td>
       </tr>
     `;
   }).join("");
