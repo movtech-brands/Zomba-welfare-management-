@@ -24,13 +24,39 @@
     --danger:#C74444;
     --warning:#D18B25;
     --shadow:0 8px 24px rgba(21,45,54,.07);
+    --surface:#FFFFFF;
+    --table-head:#F6F8F7;
+    --input-bg:#FFFFFF;
+    --input-border:#DCE5E1;
+    --line:#EDF1EF;
+    --notice-bg:#F0F6F2;
+    --notice-text:#365B48;
+    --soft:#EDF3F0;
 }
+
+body[data-theme="dark"] {
+    --bg:#101C22;
+    --surface:#192A32;
+    --text:#E5EEEC;
+    --muted:#9BAEAD;
+    --border:#2B4149;
+    --shadow:0 8px 24px rgba(0,0,0,.18);
+    --table-head:#20343C;
+    --input-bg:#172830;
+    --input-border:#38515A;
+    --line:#2A3D45;
+    --notice-bg:#203B35;
+    --notice-text:#C2E3D0;
+    --soft:#263D42;
+}
+
 *{box-sizing:border-box}
 body{
     margin:0;
     font-family:Inter,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
+    transition:background .2s,color .2s;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -95,7 +121,7 @@ button{cursor:pointer}
 }
 .topbar{
     height:72px;
-    background:white;
+    background:var(--surface);
     border-bottom:1px solid var(--border);
     display:flex;
     align-items:center;
@@ -108,6 +134,16 @@ button{cursor:pointer}
 .top-left{display:flex;align-items:center;gap:14px}
 .topbar h2{font-size:17px;margin:0}
 .top-user{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.theme-toggle{
+    border:1px solid var(--border);
+    background:var(--soft);
+    color:var(--text);
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
 .menu-toggle{
     display:none;
     background:var(--navy);
@@ -136,7 +172,7 @@ button{cursor:pointer}
     margin-bottom:22px;
 }
 .stat,.panel{
-    background:white;
+    background:var(--surface);
     border:1px solid var(--border);
     border-radius:12px;
     box-shadow:var(--shadow);
@@ -166,8 +202,9 @@ button{cursor:pointer}
     font-weight:600;
 }
 .btn:hover{opacity:.9}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-green{background:var(--green-dark)}
-.btn-light{background:#EDF3F0;color:var(--navy)}
+.btn-light{background:var(--soft);color:var(--text)}
 .btn-danger{background:#FCECEC;color:var(--danger)}
 .btn-small{padding:7px 10px;font-size:11px}
 .filters{
@@ -179,9 +216,9 @@ button{cursor:pointer}
 input,select,textarea{
     width:100%;
     padding:11px 12px;
-    border:1px solid #DCE5E1;
+    border:1px solid var(--input-border);
     border-radius:7px;
-    background:white;
+    background:var(--input-bg);
     color:var(--text);
     outline:none;
     font-size:12px;
@@ -190,6 +227,7 @@ input:focus,select:focus,textarea:focus{
     border-color:#63977E;
     box-shadow:0 0 0 3px rgba(99,151,126,.12);
 }
+input::placeholder,textarea::placeholder{color:var(--muted)}
 .filters input,.filters select{width:auto;min-width:160px}
 .form-grid{
     display:grid;
@@ -208,8 +246,8 @@ input:focus,select:focus,textarea:focus{
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th{
-    background:#F6F8F7;
-    color:#66777B;
+    background:var(--table-head);
+    color:var(--muted);
     font-size:10px;
     text-align:left;
     padding:12px;
@@ -217,7 +255,7 @@ th{
 }
 td{
     padding:13px 12px;
-    border-bottom:1px solid #EDF1EF;
+    border-bottom:1px solid var(--line);
     font-size:11px;
     vertical-align:middle;
 }
@@ -239,10 +277,10 @@ td strong{font-size:11px}
 .amount{font-weight:700;white-space:nowrap}
 .notice{
     padding:13px 15px;
-    background:#F0F6F2;
+    background:var(--notice-bg);
     border-left:3px solid var(--green-dark);
     border-radius:5px;
-    color:#365B48;
+    color:var(--notice-text);
     font-size:11px;
     line-height:1.6;
     margin-bottom:17px;
@@ -251,7 +289,7 @@ td strong{font-size:11px}
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(12,29,34,.55);
+    background:rgba(12,29,34,.65);
     z-index:100;
     align-items:center;
     justify-content:center;
@@ -263,7 +301,8 @@ td strong{font-size:11px}
     max-width:560px;
     max-height:90vh;
     overflow-y:auto;
-    background:white;
+    background:var(--surface);
+    border:1px solid var(--border);
     border-radius:13px;
     padding:23px;
 }
@@ -276,7 +315,8 @@ td strong{font-size:11px}
 .modal-head h3{margin:0;font-size:16px}
 .close{
     border:0;
-    background:#EFF3F1;
+    background:var(--soft);
+    color:var(--text);
     border-radius:7px;
     padding:7px 10px;
 }
@@ -311,6 +351,9 @@ td strong{font-size:11px}
     .stat{padding:15px}
     .stat h2{font-size:21px}
     .form-grid{grid-template-columns:1fr}
+    .top-actions{gap:8px}
+    .top-user#todayDate{display:none}
+    .theme-toggle{padding:8px;font-size:11px}
     .mobile-overlay.show{
         display:block;
         position:fixed;
@@ -363,7 +406,10 @@ td strong{font-size:11px}
                 <div class="top-user" id="adminEmail">Administrator</div>
             </div>
         </div>
-        <div class="top-user" id="todayDate"></div>
+        <div class="top-actions">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark mode</button>
+            <div class="top-user" id="todayDate"></div>
+        </div>
     </header>
 
     <div class="content">
@@ -472,9 +518,9 @@ td strong{font-size:11px}
             </div>
 
             <div class="notice">
-                Monthly contribution: <strong>MWK 7,000</strong>.
-                Administrators record payments here. Members do not submit payment SMS messages.
-                Payments update the shared contribution records.
+                Monthly contribution: <strong>MWK 10,000 from January 2027</strong>.
+                No penalties apply from January 2027. October–December 2026 records retain their historical contribution arrangements.
+                Each individual payment entry is limited to <strong>MWK 10,000</strong>.
             </div>
 
             <div class="stats">
@@ -506,7 +552,7 @@ td strong{font-size:11px}
                 </div>
 
                 <div class="filters">
-                    <input type="month" id="conMonth" onchange="loadContributions()">
+                    <input type="month" id="conMonth" min="2026-10" onchange="loadContributions()">
                     <input id="conSearch" placeholder="Search member..." oninput="renderContributions()">
                     <select id="conStatus" onchange="renderContributions()">
                         <option value="">All payment statuses</option>
@@ -637,7 +683,7 @@ td strong{font-size:11px}
             </div>
             <div class="panel">
                 <div class="filters">
-                    <input type="month" id="reportMonth">
+                    <input type="month" id="reportMonth" min="2026-10">
                 </div>
                 <div id="reportResults">
                     <p class="muted">Select a month and generate a report.</p>
@@ -671,12 +717,14 @@ td strong{font-size:11px}
             <div class="panel">
                 <h3>Contribution Rules</h3>
                 <div class="notice">
-                    Monthly contribution: <strong>MWK 7,000</strong><br>
+                    Monthly contribution before January 2027: <strong>MWK 7,000</strong><br>
+                    Monthly contribution from January 2027: <strong>MWK 10,000</strong><br>
                     Contribution period: <strong>24th to the last day of each month</strong><br>
-                    Late payment penalty: <strong>MWK 1,000</strong><br>
+                    Late payment penalty from January 2027: <strong>None</strong><br>
+                    Payment entry limit: <strong>MWK 10,000 per entry</strong><br>
                     Payment recording: <strong>Administrator only</strong>
                 </div>
-                <p class="muted">These are displayed as system information. Changes to automated contribution and penalty rules must be made in the database functions and scheduled jobs.</p>
+                <p class="muted">October–December 2026 contribution records remain historical. The January 2027 contribution and penalty rules must also be reflected in the database functions and scheduled jobs.</p>
             </div>
             <div class="panel">
                 <h3>Administrator Account</h3>
@@ -695,7 +743,10 @@ td strong{font-size:11px}
             <h3>Record Member Payment</h3>
             <button class="close" onclick="closeModal('paymentModal')">✕</button>
         </div>
-        <div class="notice">Record a payment against an existing monthly contribution. The amount cannot exceed the outstanding balance.</div>
+        <div class="notice">
+            Record a payment against an existing monthly contribution.
+            Each payment entry must be between MWK 1 and MWK 10,000 and cannot exceed the month's outstanding balance.
+        </div>
 
         <form id="paymentForm">
             <div class="field">
@@ -706,11 +757,12 @@ td strong{font-size:11px}
             </div>
             <div class="field">
                 <label>Contribution Month</label>
-                <input type="month" id="paymentMonth" required>
+                <input type="month" id="paymentMonth" min="2026-10" required>
             </div>
             <div class="field">
                 <label>Payment Amount (MWK)</label>
-                <input type="number" id="paymentAmount" min="1" step="1" placeholder="Enter amount paid" required>
+                <input type="number" id="paymentAmount" min="1" max="10000" step="1" placeholder="Maximum 10,000 per entry" required>
+                <small class="muted">For multiple months, record each month separately.</small>
             </div>
             <div id="paymentBalanceInfo" class="notice" style="display:none"></div>
             <div class="form-actions">
@@ -826,6 +878,9 @@ const SUPABASE_KEY = "sb_publishable_Lu_e6XN9ZeXfQCPP5VkXqQ_jY6ceXzm";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const PAYMENT_LIMIT = 10000;
+const MIN_CONTRIBUTION_MONTH = "2026-10";
+
 let currentUser = null;
 let currentProfile = null;
 let members = [];
@@ -836,41 +891,77 @@ let activityMap = {};
 let lastContributionRows = [];
 
 const money = value => "MWK " + Number(value || 0).toLocaleString("en-US");
+
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
+
 const today = () => {
     const d = new Date();
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 };
+
 const currentMonth = () => today().slice(0,7);
 const monthStart = month => month + "-01";
+
 const monthEnd = month => {
     const [y,m] = month.split("-").map(Number);
     return new Date(y,m,1).toISOString().slice(0,10);
 };
-const niceDate = value => value ? new Date(value + "T00:00:00").toLocaleDateString() : "—";
-const statusBadge = status => `<span class="badge ${esc(status)}">${esc(status || "unknown")}</span>`;
+
+const niceDate = value => value
+    ? new Date(value + "T00:00:00").toLocaleDateString()
+    : "—";
+
+const statusBadge = status =>
+    `<span class="badge ${esc(status)}">${esc(status || "unknown")}</span>`;
+
+/* LIGHT AND DARK MODE */
+
+function applyTheme(theme) {
+    document.body.setAttribute("data-theme",theme);
+
+    const button = document.getElementById("themeToggle");
+    if (button) {
+        button.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+    }
+}
+
+function toggleTheme() {
+    const current = document.body.getAttribute("data-theme") || "light";
+    const next = current === "dark" ? "light" : "dark";
+
+    localStorage.setItem("zombaAdminTheme",next);
+    applyTheme(next);
+}
+
+function initialiseTheme() {
+    const saved = localStorage.getItem("zombaAdminTheme") || "light";
+    applyTheme(saved);
+}
 
 function notify(message) {
     const el = document.getElementById("toast");
     el.textContent = message;
     el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 3500);
+    setTimeout(() => el.classList.remove("show"),3500);
 }
 
-function showPage(name, button) {
+function showPage(name,button) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     document.getElementById("page-" + name).classList.add("active");
 
     document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-    if (button) button.classList.add("active");
-    else {
+
+    if (button) {
+        button.classList.add("active");
+    } else {
         const navButtons = [...document.querySelectorAll(".nav button")];
         const index = {
             dashboard:0,members:1,contributions:2,activities:3,
             finance:4,reports:5,announcements:6,settings:7
         }[name];
+
         if (navButtons[index]) navButtons[index].classList.add("active");
     }
 
@@ -884,6 +975,7 @@ function showPage(name, button) {
         announcements:"Announcements",
         settings:"System Information"
     };
+
     document.getElementById("topTitle").textContent = titles[name] || "Dashboard";
 
     if (window.innerWidth <= 700) toggleSidebar(false);
@@ -892,17 +984,23 @@ function showPage(name, button) {
     if (name === "contributions") loadContributions();
     if (name === "activities") loadActivities();
     if (name === "finance") loadFinance();
+
     if (name === "reports") {
-        document.getElementById("reportMonth").value = currentMonth();
+        const reportMonth = document.getElementById("reportMonth");
+        if (!reportMonth.value) reportMonth.value = currentMonth();
     }
 }
 
 function toggleSidebar(force) {
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("mobileOverlay");
-    const open = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
-    sidebar.classList.toggle("open", open);
-    overlay.classList.toggle("show", open && window.innerWidth <= 700);
+
+    const open = typeof force === "boolean"
+        ? force
+        : !sidebar.classList.contains("open");
+
+    sidebar.classList.toggle("open",open);
+    overlay.classList.toggle("show",open && window.innerWidth <= 700);
 }
 
 function closeModal(id) {
@@ -910,8 +1008,12 @@ function closeModal(id) {
 }
 
 async function initialise() {
+    initialiseTheme();
+
     document.getElementById("todayDate").textContent =
-        new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+        new Date().toLocaleDateString(undefined,{
+            day:"numeric",month:"short",year:"numeric"
+        });
 
     const {data:{session},error} = await db.auth.getSession();
 
@@ -942,8 +1044,10 @@ async function initialise() {
         .maybeSingle();
 
     currentProfile = profile;
+
     document.getElementById("adminEmail").textContent =
         currentUser.email || "Administrator";
+
     document.getElementById("settingsEmail").textContent =
         currentUser.email || "Administrator";
 
@@ -1008,8 +1112,11 @@ function renderMembers() {
 
 function populatePaymentMembers() {
     const select = document.getElementById("paymentMember");
+
     select.innerHTML = `<option value="">Select a member</option>` +
-        members.map(m => `<option value="${m.id}">${esc(m.full_name || m.email || m.id)}</option>`).join("");
+        members.map(m =>
+            `<option value="${m.id}">${esc(m.full_name || m.email || m.id)}</option>`
+        ).join("");
 }
 
 /* DASHBOARD */
@@ -1043,7 +1150,9 @@ async function loadDashboard() {
     const paid = (rows || []).reduce((s,r) => s + Number(r.amount_paid || 0),0);
     const balance = due - paid;
 
-    document.getElementById("statMembers").textContent = memberError ? "—" : memberCount;
+    document.getElementById("statMembers").textContent =
+        memberError ? "—" : memberCount;
+
     document.getElementById("statExpected").textContent = money(due);
     document.getElementById("statPaid").textContent = money(paid);
     document.getElementById("statOutstanding").textContent = money(balance);
@@ -1087,15 +1196,23 @@ async function loadDashboardActivities() {
                     <td>${esc(a.category || "—")}</td>
                     <td>${niceDate(a.activity_date)}</td>
                     <td>${statusBadge(a.status)}</td>
-                </tr>`).join("")}
-            </tbody>
-        </table></div>` : `<p class="empty">No welfare activities recorded yet.</p>`;
+                </tr>
+            `).join("")}</tbody>
+        </table></div>
+    ` : `<p class="empty">No welfare activities recorded yet.</p>`;
 }
 
 /* CONTRIBUTIONS */
 
 async function loadContributions() {
     const month = document.getElementById("conMonth").value || currentMonth();
+
+    if (month < MIN_CONTRIBUTION_MONTH) {
+        notify("Contribution records can be viewed from October 2026 onwards.");
+        document.getElementById("conMonth").value = MIN_CONTRIBUTION_MONTH;
+        return;
+    }
+
     const start = monthStart(month);
     const end = monthEnd(month);
     const tbody = document.getElementById("contributionsTable");
@@ -1136,7 +1253,8 @@ function renderContributions() {
     const rows = obligations.filter(r => {
         const member = members.find(m => m.id === r.member_id);
         const name = member?.full_name || member?.email || "";
-        return name.toLowerCase().includes(search) && (!status || r.status === status);
+        return name.toLowerCase().includes(search) &&
+            (!status || r.status === status);
     });
 
     lastContributionRows = rows;
@@ -1146,6 +1264,7 @@ function renderContributions() {
         const due = Number(r.amount_due || 0);
         const paid = Number(r.amount_paid || 0);
         const balance = due - paid;
+
         return `
             <tr>
                 <td><strong>${esc(member?.full_name || member?.email || "Member")}</strong></td>
@@ -1155,30 +1274,96 @@ function renderContributions() {
                 <td class="amount">${money(balance)}</td>
                 <td>${statusBadge(r.status)}</td>
                 <td>
-                    ${balance > 0 ? `<button class="btn btn-small btn-green" onclick="openPaymentModal('${r.member_id}','${String(r.contribution_month).slice(0,7)}',${balance})">Record</button>` : `<span class="muted">Settled</span>`}
+                    ${balance > 0
+                        ? `<button class="btn btn-small btn-green" onclick="openPaymentModal('${r.member_id}','${String(r.contribution_month).slice(0,7)}',${balance})">Record</button>`
+                        : `<span class="muted">Settled</span>`
+                    }
                 </td>
-            </tr>`;
+            </tr>
+        `;
     }).join("") : `<tr><td colspan="7" class="empty">No contribution records found for this month.</td></tr>`;
+}
+
+function getSelectedObligation(memberId,month) {
+    return obligations.find(o =>
+        o.member_id === memberId &&
+        String(o.contribution_month).slice(0,7) === month
+    );
+}
+
+function updatePaymentLimit() {
+    const memberId = document.getElementById("paymentMember").value;
+    const month = document.getElementById("paymentMonth").value;
+    const amountInput = document.getElementById("paymentAmount");
+    const info = document.getElementById("paymentBalanceInfo");
+
+    amountInput.max = PAYMENT_LIMIT;
+
+    if (!memberId || !month) {
+        info.style.display = "none";
+        return;
+    }
+
+    const obligation = getSelectedObligation(memberId,month);
+
+    if (!obligation) {
+        info.style.display = "block";
+        info.textContent =
+            "The selected member and month must have an existing contribution obligation before a payment can be recorded.";
+        return;
+    }
+
+    const outstanding =
+        Number(obligation.amount_due || 0) -
+        Number(obligation.amount_paid || 0);
+
+    info.style.display = "block";
+    info.textContent = "Outstanding balance for this month: " + money(outstanding);
+
+    const allowed = Math.max(0,Math.min(PAYMENT_LIMIT,outstanding));
+    amountInput.max = allowed || PAYMENT_LIMIT;
 }
 
 function openPaymentModal(memberId="",month=currentMonth(),balance=null) {
     document.getElementById("paymentForm").reset();
+
     populatePaymentMembers();
-    document.getElementById("paymentMonth").value = month;
+
+    document.getElementById("paymentMonth").value =
+        month < MIN_CONTRIBUTION_MONTH ? MIN_CONTRIBUTION_MONTH : month;
+
     document.getElementById("paymentMember").value = memberId;
-    document.getElementById("paymentBalanceInfo").style.display = "none";
+
+    const amountInput = document.getElementById("paymentAmount");
+    amountInput.min = "1";
+    amountInput.max = PAYMENT_LIMIT;
+    amountInput.value = "";
+
+    const info = document.getElementById("paymentBalanceInfo");
 
     if (balance !== null) {
-        document.getElementById("paymentBalanceInfo").style.display = "block";
-        document.getElementById("paymentBalanceInfo").textContent =
-            "Outstanding balance: " + money(balance);
-        document.getElementById("paymentAmount").max = balance;
+        info.style.display = "block";
+        info.textContent = "Outstanding balance: " + money(balance);
+        amountInput.max = Math.min(PAYMENT_LIMIT,balance);
     } else {
-        document.getElementById("paymentAmount").removeAttribute("max");
+        info.style.display = "none";
     }
 
     document.getElementById("paymentModal").classList.add("show");
+    updatePaymentLimit();
 }
+
+document.getElementById("paymentMember").addEventListener("change",updatePaymentLimit);
+document.getElementById("paymentMonth").addEventListener("change",() => {
+    const month = document.getElementById("paymentMonth").value;
+
+    if (month && month < MIN_CONTRIBUTION_MONTH) {
+        document.getElementById("paymentMonth").value = MIN_CONTRIBUTION_MONTH;
+        notify("Payments can be recorded from October 2026 onwards.");
+    }
+
+    updatePaymentLimit();
+});
 
 document.getElementById("paymentForm").addEventListener("submit",async e => {
     e.preventDefault();
@@ -1193,17 +1378,30 @@ document.getElementById("paymentForm").addEventListener("submit",async e => {
         return;
     }
 
-    const obligation = obligations.find(o =>
-        o.member_id === memberId &&
-        String(o.contribution_month).slice(0,7) === month
-    );
+    if (month < MIN_CONTRIBUTION_MONTH) {
+        notify("Payments can only be recorded from October 2026 onwards.");
+        return;
+    }
 
-    if (obligation) {
-        const outstanding = Number(obligation.amount_due) - Number(obligation.amount_paid);
-        if (amount > outstanding) {
-            notify("Payment cannot exceed the outstanding balance.");
-            return;
-        }
+    if (amount > PAYMENT_LIMIT) {
+        notify("A single payment entry cannot exceed MWK 10,000.");
+        return;
+    }
+
+    const obligation = getSelectedObligation(memberId,month);
+
+    if (!obligation) {
+        notify("No contribution obligation exists for this member and month.");
+        return;
+    }
+
+    const outstanding =
+        Number(obligation.amount_due || 0) -
+        Number(obligation.amount_paid || 0);
+
+    if (amount > outstanding) {
+        notify("Payment cannot exceed the outstanding balance of " + money(outstanding) + ".");
+        return;
     }
 
     button.disabled = true;
@@ -1220,8 +1418,10 @@ document.getElementById("paymentForm").addEventListener("submit",async e => {
 
         closeModal("paymentModal");
         notify("Payment recorded successfully.");
+
         await loadContributions();
         await loadDashboard();
+
     } catch(error) {
         console.error(error);
         notify(error.message || "Could not record payment.");
@@ -1250,6 +1450,7 @@ async function loadActivities() {
     activities = data || [];
     activityMap = {};
     activities.forEach(a => activityMap[a.id] = a.title);
+
     renderActivities();
     populateExpenseActivities();
 }
@@ -1308,6 +1509,7 @@ document.getElementById("activityForm").addEventListener("submit",async e => {
     e.preventDefault();
 
     const id = document.getElementById("activityId").value;
+
     const payload = {
         title:document.getElementById("activityTitle").value.trim(),
         category:document.getElementById("activityCategory").value.trim(),
@@ -1339,6 +1541,7 @@ document.getElementById("activityForm").addEventListener("submit",async e => {
 
     closeModal("activityModal");
     notify("Welfare activity saved.");
+
     await loadActivities();
     await loadDashboardActivities();
 });
@@ -1368,8 +1571,11 @@ function populateExpenseActivities() {
     if (!select) return;
 
     const current = select.value;
+
     select.innerHTML = `<option value="">General welfare expenditure</option>` +
-        activities.map(a => `<option value="${a.id}">${esc(a.title)}</option>`).join("");
+        activities.map(a =>
+            `<option value="${a.id}">${esc(a.title)}</option>`
+        ).join("");
 
     if (current) select.value = current;
 }
@@ -1403,11 +1609,13 @@ async function loadFinance() {
 
 function renderExpenses() {
     const search = (document.getElementById("expenseSearch").value || "").toLowerCase();
+
     const rows = expenses.filter(e =>
         [e.description,e.paid_to,e.receipt_reference].join(" ").toLowerCase().includes(search)
     );
 
     const total = rows.reduce((s,e) => s + Number(e.amount || 0),0);
+
     document.getElementById("financeTotal").textContent = money(total);
     document.getElementById("financeCount").textContent = rows.length;
 
@@ -1464,10 +1672,17 @@ document.getElementById("expenseForm").addEventListener("submit",async e => {
 
 async function loadReports() {
     const month = document.getElementById("reportMonth").value || currentMonth();
+
+    if (month < MIN_CONTRIBUTION_MONTH) {
+        notify("Reports are available from October 2026 onwards.");
+        document.getElementById("reportMonth").value = MIN_CONTRIBUTION_MONTH;
+        return;
+    }
+
     const start = monthStart(month);
     const end = monthEnd(month);
-
     const el = document.getElementById("reportResults");
+
     el.innerHTML = `<p class="loading">Generating report...</p>`;
 
     const {data,error} = await db
@@ -1533,12 +1748,17 @@ function exportContributionCSV() {
         ].join(","));
     });
 
-    const blob = new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"});
+    const blob = new Blob([lines.join("\n")],{
+        type:"text/csv;charset=utf-8;"
+    });
+
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+
     a.href = url;
     a.download = "zomba-welfare-contributions.csv";
     a.click();
+
     URL.revokeObjectURL(url);
 }
 
