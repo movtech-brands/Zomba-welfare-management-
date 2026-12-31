@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,6 +50,7 @@ body[data-theme="dark"] {
 }
 
 *{box-sizing:border-box}
+
 body{
     margin:0;
     font-family:Inter,Arial,sans-serif;
@@ -58,9 +58,12 @@ body{
     color:var(--text);
     transition:background .2s,color .2s;
 }
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+
 .app{display:flex;min-height:100vh}
+
 .sidebar{
     width:255px;
     background:var(--navy);
@@ -72,13 +75,17 @@ button{cursor:pointer}
     z-index:50;
     transition:.25s;
 }
+
 .brand{
     padding:27px 22px;
     border-bottom:1px solid rgba(255,255,255,.1);
 }
+
 .brand h2{margin:0;font-size:19px;line-height:1.4}
 .brand p{margin:6px 0 0;color:#B8CBC6;font-size:11px}
+
 .nav{padding:18px 12px;overflow-y:auto;flex:1}
+
 .nav-label{
     color:#91A8A9;
     font-size:10px;
@@ -86,6 +93,7 @@ button{cursor:pointer}
     letter-spacing:1.2px;
     padding:13px 12px 8px;
 }
+
 .nav button{
     width:100%;
     padding:12px;
@@ -98,14 +106,17 @@ button{cursor:pointer}
     font-size:13px;
     font-weight:500;
 }
+
 .nav button:hover,.nav button.active{
     background:var(--green);
     color:var(--navy);
 }
+
 .sidebar-bottom{
     padding:17px;
     border-top:1px solid rgba(255,255,255,.1);
 }
+
 .sidebar-bottom button{
     width:100%;
     padding:11px;
@@ -114,11 +125,13 @@ button{cursor:pointer}
     background:transparent;
     color:white;
 }
+
 .main{
     margin-left:255px;
     width:calc(100% - 255px);
     min-width:0;
 }
+
 .topbar{
     height:72px;
     background:var(--surface);
@@ -131,10 +144,12 @@ button{cursor:pointer}
     top:0;
     z-index:20;
 }
+
 .top-left{display:flex;align-items:center;gap:14px}
 .topbar h2{font-size:17px;margin:0}
 .top-user{font-size:12px;color:var(--muted)}
 .top-actions{display:flex;align-items:center;gap:15px}
+
 .theme-toggle{
     border:1px solid var(--border);
     background:var(--soft);
@@ -144,6 +159,7 @@ button{cursor:pointer}
     font-size:12px;
     font-weight:600;
 }
+
 .menu-toggle{
     display:none;
     background:var(--navy);
@@ -152,9 +168,11 @@ button{cursor:pointer}
     padding:9px 12px;
     border-radius:7px;
 }
+
 .content{padding:28px;max-width:1500px;margin:auto}
 .page{display:none}
 .page.active{display:block}
+
 .page-heading{
     display:flex;
     justify-content:space-between;
@@ -163,25 +181,31 @@ button{cursor:pointer}
     flex-wrap:wrap;
     margin-bottom:23px;
 }
+
 .page-heading h1{font-size:23px;margin:0 0 6px}
 .page-heading p{font-size:12px;color:var(--muted);margin:0}
+
 .stats{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
     gap:16px;
     margin-bottom:22px;
 }
+
 .stat,.panel{
     background:var(--surface);
     border:1px solid var(--border);
     border-radius:12px;
     box-shadow:var(--shadow);
 }
+
 .stat{padding:20px}
 .stat small{color:var(--muted);font-size:11px;font-weight:600}
 .stat h2{font-size:25px;margin:12px 0 4px}
 .stat p{font-size:11px;color:var(--muted);margin:0}
+
 .panel{padding:21px;margin-bottom:20px}
+
 .panel-header{
     display:flex;
     align-items:center;
@@ -190,8 +214,10 @@ button{cursor:pointer}
     flex-wrap:wrap;
     margin-bottom:17px;
 }
+
 .panel-header h3{font-size:15px;margin:0}
 .panel-header p{font-size:11px;color:var(--muted);margin:5px 0 0}
+
 .btn{
     border:0;
     padding:10px 15px;
@@ -201,18 +227,21 @@ button{cursor:pointer}
     font-size:12px;
     font-weight:600;
 }
+
 .btn:hover{opacity:.9}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-green{background:var(--green-dark)}
 .btn-light{background:var(--soft);color:var(--text)}
 .btn-danger{background:#FCECEC;color:var(--danger)}
 .btn-small{padding:7px 10px;font-size:11px}
+
 .filters{
     display:flex;
     gap:10px;
     flex-wrap:wrap;
     margin-bottom:15px;
 }
+
 input,select,textarea{
     width:100%;
     padding:11px 12px;
@@ -223,28 +252,36 @@ input,select,textarea{
     outline:none;
     font-size:12px;
 }
+
 input:focus,select:focus,textarea:focus{
     border-color:#63977E;
     box-shadow:0 0 0 3px rgba(99,151,126,.12);
 }
+
 input::placeholder,textarea::placeholder{color:var(--muted)}
 .filters input,.filters select{width:auto;min-width:160px}
+
 .form-grid{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:14px;
 }
+
 .field{margin-bottom:13px}
+
 .field label{
     display:block;
     font-size:11px;
     font-weight:600;
     margin-bottom:7px;
 }
+
 .field textarea{min-height:90px;resize:vertical}
 .form-actions{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap}
+
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
+
 th{
     background:var(--table-head);
     color:var(--muted);
@@ -253,14 +290,17 @@ th{
     padding:12px;
     white-space:nowrap;
 }
+
 td{
     padding:13px 12px;
     border-bottom:1px solid var(--line);
     font-size:11px;
     vertical-align:middle;
 }
+
 td strong{font-size:11px}
 .empty{text-align:center;padding:30px;color:var(--muted)}
+
 .badge{
     display:inline-block;
     padding:5px 8px;
@@ -270,11 +310,25 @@ td strong{font-size:11px}
     background:#EDF1EF;
     color:#596B66;
 }
-.badge.paid,.badge.active,.badge.completed{background:#E1F3E8;color:#28734D}
-.badge.unpaid,.badge.inactive,.badge.closed{background:#FCEAEA;color:#B43E3E}
-.badge.partial,.badge.ongoing,.badge.pending{background:#FFF2D9;color:#986417}
+
+.badge.paid,.badge.active,.badge.completed{
+    background:#E1F3E8;
+    color:#28734D;
+}
+
+.badge.unpaid,.badge.inactive,.badge.closed{
+    background:#FCEAEA;
+    color:#B43E3E;
+}
+
+.badge.partial,.badge.ongoing,.badge.pending{
+    background:#FFF2D9;
+    color:#986417;
+}
+
 .muted{color:var(--muted)}
 .amount{font-weight:700;white-space:nowrap}
+
 .notice{
     padding:13px 15px;
     background:var(--notice-bg);
@@ -285,6 +339,7 @@ td strong{font-size:11px}
     line-height:1.6;
     margin-bottom:17px;
 }
+
 .modal{
     display:none;
     position:fixed;
@@ -295,7 +350,9 @@ td strong{font-size:11px}
     justify-content:center;
     padding:16px;
 }
+
 .modal.show{display:flex}
+
 .modal-card{
     width:100%;
     max-width:560px;
@@ -306,13 +363,16 @@ td strong{font-size:11px}
     border-radius:13px;
     padding:23px;
 }
+
 .modal-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:20px;
 }
+
 .modal-head h3{margin:0;font-size:16px}
+
 .close{
     border:0;
     background:var(--soft);
@@ -320,6 +380,7 @@ td strong{font-size:11px}
     border-radius:7px;
     padding:7px 10px;
 }
+
 .toast{
     position:fixed;
     right:20px;
@@ -334,12 +395,42 @@ td strong{font-size:11px}
     display:none;
     max-width:90%;
 }
+
 .toast.show{display:block}
 .loading{padding:25px;text-align:center;color:var(--muted);font-size:12px}
 .mobile-overlay{display:none}
+
+.annual-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+}
+
+.annual-item{
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--soft);
+}
+
+.annual-item small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+}
+
+.annual-item strong{
+    display:block;
+    margin-top:9px;
+    font-size:19px;
+}
+
 @media(max-width:1000px){
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .annual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
 @media(max-width:700px){
     .sidebar{transform:translateX(-100%)}
     .sidebar.open{transform:translateX(0)}
@@ -354,6 +445,7 @@ td strong{font-size:11px}
     .top-actions{gap:8px}
     .top-user#todayDate{display:none}
     .theme-toggle{padding:8px;font-size:11px}
+    .annual-grid{grid-template-columns:1fr 1fr}
     .mobile-overlay.show{
         display:block;
         position:fixed;
@@ -370,6 +462,7 @@ td strong{font-size:11px}
 <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
 
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
     <div class="brand">
         <h2>ZOMBA WELFARE</h2>
@@ -398,411 +491,544 @@ td strong{font-size:11px}
 </aside>
 
 <main class="main">
-    <header class="topbar">
-        <div class="top-left">
-            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<header class="topbar">
+    <div class="top-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+            <h2 id="topTitle">Dashboard</h2>
+            <div class="top-user" id="adminEmail">Administrator</div>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark mode</button>
+        <div class="top-user" id="todayDate"></div>
+    </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+
+    <div class="page-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Overview of welfare membership and contributions.</p>
+        </div>
+        <button class="btn" onclick="refreshDashboard()">Refresh Dashboard</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <small>ACTIVE MEMBERS</small>
+            <h2 id="statMembers">—</h2>
+            <p>Active registered members</p>
+        </div>
+
+        <div class="stat">
+            <small>EXPECTED CONTRIBUTIONS</small>
+            <h2 id="statExpected">—</h2>
+            <p id="dashboardMonthLabel">Selected month</p>
+        </div>
+
+        <div class="stat">
+            <small>AMOUNT PAID</small>
+            <h2 id="statPaid">—</h2>
+            <p>Recorded payments</p>
+        </div>
+
+        <div class="stat">
+            <small>OUTSTANDING</small>
+            <h2 id="statOutstanding">—</h2>
+            <p>Unpaid balance</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
             <div>
-                <h2 id="topTitle">Dashboard</h2>
-                <div class="top-user" id="adminEmail">Administrator</div>
+                <h3>2027 Annual Contribution Position</h3>
+                <p>Overview of all twelve contribution months in 2027.</p>
+            </div>
+            <span class="badge active">2027 CONTRIBUTIONS</span>
+        </div>
+
+        <div id="annualSummary" class="loading">
+            Loading 2027 annual contribution summary...
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Contribution Overview</h3>
+                <p>Contribution summary for the selected month.</p>
+            </div>
+            <button class="btn btn-light btn-small" onclick="showPage('contributions')">
+                View Contributions
+            </button>
+        </div>
+
+        <div id="dashboardContribution" class="loading">
+            Loading contribution overview...
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Recent Welfare Activities</h3>
+                <p>Recently recorded activities.</p>
             </div>
         </div>
-        <div class="top-actions">
-            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark mode</button>
-            <div class="top-user" id="todayDate"></div>
+
+        <div id="dashboardActivities" class="loading">
+            Loading activities...
         </div>
-    </header>
+    </div>
 
-    <div class="content">
+</section>
 
-        <!-- DASHBOARD -->
-        <section class="page active" id="page-dashboard">
-            <div class="page-heading">
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Overview of welfare membership and contributions.</p>
-                </div>
-                <button class="btn" onclick="loadDashboard()">Refresh Dashboard</button>
-            </div>
+<!-- MEMBERS -->
+<section class="page" id="page-members">
 
-            <div class="stats">
-                <div class="stat">
-                    <small>TOTAL MEMBERS</small>
-                    <h2 id="statMembers">—</h2>
-                    <p>Registered members</p>
-                </div>
-                <div class="stat">
-                    <small>EXPECTED CONTRIBUTIONS</small>
-                    <h2 id="statExpected">—</h2>
-                    <p>Selected month</p>
-                </div>
-                <div class="stat">
-                    <small>AMOUNT PAID</small>
-                    <h2 id="statPaid">—</h2>
-                    <p>Recorded payments</p>
-                </div>
-                <div class="stat">
-                    <small>OUTSTANDING</small>
-                    <h2 id="statOutstanding">—</h2>
-                    <p>Unpaid balance</p>
-                </div>
-            </div>
+    <div class="page-heading">
+        <div>
+            <h1>Member Management</h1>
+            <p>View registered welfare members and their account status.</p>
+        </div>
+        <button class="btn" onclick="loadMembers()">Refresh Members</button>
+    </div>
 
-            <div class="panel">
-                <div class="panel-header">
-                    <div>
-                        <h3>Contribution Overview</h3>
-                        <p>Current month contribution summary.</p>
-                    </div>
-                    <button class="btn btn-light btn-small" onclick="showPage('contributions')">View Contributions</button>
-                </div>
-                <div id="dashboardContribution" class="loading">Loading contribution overview...</div>
-            </div>
+    <div class="panel">
+        <div class="filters">
+            <input id="memberSearch" placeholder="Search name, email or phone..." oninput="renderMembers()">
 
-            <div class="panel">
-                <div class="panel-header">
-                    <div>
-                        <h3>Recent Welfare Activities</h3>
-                        <p>Recently recorded activities.</p>
-                    </div>
-                </div>
-                <div id="dashboardActivities" class="loading">Loading activities...</div>
-            </div>
-        </section>
+            <select id="memberStatusFilter" onchange="renderMembers()">
+                <option value="">All account statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
 
-        <!-- MEMBERS -->
-        <section class="page" id="page-members">
-            <div class="page-heading">
-                <div>
-                    <h1>Member Management</h1>
-                    <p>View registered welfare members and their account status.</p>
-                </div>
-                <button class="btn" onclick="loadMembers()">Refresh Members</button>
-            </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEMBER</th>
+                        <th>PHONE</th>
+                        <th>EMAIL</th>
+                        <th>ACCOUNT STATUS</th>
+                        <th>JOINED</th>
+                    </tr>
+                </thead>
 
-            <div class="panel">
-                <div class="filters">
-                    <input id="memberSearch" placeholder="Search name, email or phone..." oninput="renderMembers()">
-                    <select id="memberStatusFilter" onchange="renderMembers()">
-                        <option value="">All account statuses</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                    </select>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>MEMBER</th>
-                                <th>PHONE</th>
-                                <th>EMAIL</th>
-                                <th>ACCOUNT STATUS</th>
-                                <th>JOINED</th>
-                            </tr>
-                        </thead>
-                        <tbody id="membersTable">
-                            <tr><td colspan="5" class="empty">Loading members...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
+                <tbody id="membersTable">
+                    <tr><td colspan="5" class="empty">Loading members...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-        <!-- CONTRIBUTIONS -->
-        <section class="page" id="page-contributions">
-            <div class="page-heading">
-                <div>
-                    <h1>Contribution Management</h1>
-                    <p>View member contributions and record payments directly.</p>
-                </div>
-                <button class="btn" onclick="loadContributions()">Refresh</button>
+</section>
+
+<!-- CONTRIBUTIONS -->
+<section class="page" id="page-contributions">
+
+    <div class="page-heading">
+        <div>
+            <h1>Contribution Management</h1>
+            <p>View member contributions and record payments directly.</p>
+        </div>
+        <button class="btn" onclick="loadContributions()">Refresh</button>
+    </div>
+
+    <div class="notice">
+        Monthly contribution: <strong>MWK 10,000 from January 2027</strong>.
+        No late-payment penalties apply from January 2027.
+        Each individual payment entry is limited to <strong>MWK 10,000</strong>.
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <small>EXPECTED</small>
+            <h2 id="conExpected">MWK 0</h2>
+        </div>
+
+        <div class="stat">
+            <small>PAID</small>
+            <h2 id="conPaid">MWK 0</h2>
+        </div>
+
+        <div class="stat">
+            <small>OUTSTANDING</small>
+            <h2 id="conBalance">MWK 0</h2>
+        </div>
+
+        <div class="stat">
+            <small>FULLY PAID</small>
+            <h2 id="conPaidCount">0</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Member Contribution Records</h3>
+                <p>Choose a month to view contribution status.</p>
             </div>
 
-            <div class="notice">
-                Monthly contribution: <strong>MWK 10,000 from January 2027</strong>.
-                No penalties apply from January 2027. October–December 2026 records retain their historical contribution arrangements.
-                Each individual payment entry is limited to <strong>MWK 10,000</strong>.
-            </div>
+            <button class="btn btn-green" onclick="openPaymentModal()">
+                + Record Payment
+            </button>
+        </div>
 
-            <div class="stats">
-                <div class="stat">
-                    <small>EXPECTED</small>
-                    <h2 id="conExpected">MWK 0</h2>
-                </div>
-                <div class="stat">
-                    <small>PAID</small>
-                    <h2 id="conPaid">MWK 0</h2>
-                </div>
-                <div class="stat">
-                    <small>OUTSTANDING</small>
-                    <h2 id="conBalance">MWK 0</h2>
-                </div>
-                <div class="stat">
-                    <small>FULLY PAID</small>
-                    <h2 id="conPaidCount">0</h2>
-                </div>
-            </div>
+        <div class="filters">
+            <input type="month" id="conMonth" min="2026-10" onchange="loadContributions()">
 
-            <div class="panel">
-                <div class="panel-header">
-                    <div>
-                        <h3>Member Contribution Records</h3>
-                        <p>Choose a month to view contribution status.</p>
-                    </div>
-                    <button class="btn btn-green" onclick="openPaymentModal()">+ Record Payment</button>
-                </div>
+            <input id="conSearch" placeholder="Search member..." oninput="renderContributions()">
 
-                <div class="filters">
-                    <input type="month" id="conMonth" min="2026-10" onchange="loadContributions()">
-                    <input id="conSearch" placeholder="Search member..." oninput="renderContributions()">
-                    <select id="conStatus" onchange="renderContributions()">
-                        <option value="">All payment statuses</option>
-                        <option value="paid">Paid</option>
-                        <option value="partial">Partially Paid</option>
-                        <option value="unpaid">Unpaid</option>
-                    </select>
-                </div>
+            <select id="conStatus" onchange="renderContributions()">
+                <option value="">All payment statuses</option>
+                <option value="paid">Paid</option>
+                <option value="partial">Partially Paid</option>
+                <option value="unpaid">Unpaid</option>
+            </select>
+        </div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>MEMBER</th>
-                                <th>MONTH</th>
-                                <th>AMOUNT DUE</th>
-                                <th>AMOUNT PAID</th>
-                                <th>BALANCE</th>
-                                <th>STATUS</th>
-                                <th>ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody id="contributionsTable">
-                            <tr><td colspan="7" class="empty">Loading contributions...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEMBER</th>
+                        <th>MONTH</th>
+                        <th>AMOUNT DUE</th>
+                        <th>AMOUNT PAID</th>
+                        <th>BALANCE</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
 
-        <!-- ACTIVITIES -->
-        <section class="page" id="page-activities">
-            <div class="page-heading">
-                <div>
-                    <h1>Welfare Activities</h1>
-                    <p>Plan and manage welfare activities.</p>
-                </div>
-                <button class="btn btn-green" onclick="openActivityModal()">+ Add Activity</button>
-            </div>
-
-            <div class="panel">
-                <div class="filters">
-                    <input id="activitySearch" placeholder="Search activities..." oninput="renderActivities()">
-                    <select id="activityStatusFilter" onchange="renderActivities()">
-                        <option value="">All statuses</option>
-                        <option value="draft">Draft</option>
-                        <option value="published">Published</option>
-                        <option value="ongoing">Ongoing</option>
-                        <option value="completed">Completed</option>
-                        <option value="closed">Closed</option>
-                    </select>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ACTIVITY</th>
-                                <th>CATEGORY</th>
-                                <th>DATE</th>
-                                <th>LOCATION</th>
-                                <th>BUDGET</th>
-                                <th>STATUS</th>
-                                <th>ACTIONS</th>
-                            </tr>
-                        </thead>
-                        <tbody id="activitiesTable">
-                            <tr><td colspan="7" class="empty">Loading activities...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- FINANCE -->
-        <section class="page" id="page-finance">
-            <div class="page-heading">
-                <div>
-                    <h1>Finance & Expenditure</h1>
-                    <p>Record and monitor welfare expenditure.</p>
-                </div>
-                <button class="btn btn-green" onclick="openExpenseModal()">+ Record Expense</button>
-            </div>
-
-            <div class="stats">
-                <div class="stat">
-                    <small>TOTAL EXPENDITURE</small>
-                    <h2 id="financeTotal">MWK 0</h2>
-                </div>
-                <div class="stat">
-                    <small>NUMBER OF EXPENSES</small>
-                    <h2 id="financeCount">0</h2>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="filters">
-                    <input type="month" id="expenseMonth" onchange="loadFinance()">
-                    <input id="expenseSearch" placeholder="Search description or recipient..." oninput="renderExpenses()">
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>DATE</th>
-                                <th>DESCRIPTION</th>
-                                <th>ACTIVITY</th>
-                                <th>PAID TO</th>
-                                <th>REFERENCE</th>
-                                <th>AMOUNT</th>
-                            </tr>
-                        </thead>
-                        <tbody id="expensesTable">
-                            <tr><td colspan="6" class="empty">Loading expenses...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- REPORTS -->
-        <section class="page" id="page-reports">
-            <div class="page-heading">
-                <div>
-                    <h1>Reports & Analytics</h1>
-                    <p>Contribution performance for a selected month.</p>
-                </div>
-                <button class="btn" onclick="loadReports()">Generate Report</button>
-            </div>
-            <div class="panel">
-                <div class="filters">
-                    <input type="month" id="reportMonth" min="2026-10">
-                </div>
-                <div id="reportResults">
-                    <p class="muted">Select a month and generate a report.</p>
-                </div>
-                <button class="btn btn-light" onclick="exportContributionCSV()">Export Contribution CSV</button>
-            </div>
-        </section>
-
-        <!-- ANNOUNCEMENTS -->
-        <section class="page" id="page-announcements">
-            <div class="page-heading">
-                <div>
-                    <h1>Announcements</h1>
-                    <p>Communication with welfare members.</p>
-                </div>
-            </div>
-            <div class="panel">
-                <h3>Member Communication</h3>
-                <p class="muted">Announcements are not connected to a database table in this version. You can continue sharing welfare activity information with the WhatsApp group from the activities section.</p>
-            </div>
-        </section>
-
-        <!-- SETTINGS -->
-        <section class="page" id="page-settings">
-            <div class="page-heading">
-                <div>
-                    <h1>System Information</h1>
-                    <p>Basic welfare contribution settings.</p>
-                </div>
-            </div>
-            <div class="panel">
-                <h3>Contribution Rules</h3>
-                <div class="notice">
-                    Monthly contribution before January 2027: <strong>MWK 7,000</strong><br>
-                    Monthly contribution from January 2027: <strong>MWK 10,000</strong><br>
-                    Contribution period: <strong>24th to the last day of each month</strong><br>
-                    Late payment penalty from January 2027: <strong>None</strong><br>
-                    Payment entry limit: <strong>MWK 10,000 per entry</strong><br>
-                    Payment recording: <strong>Administrator only</strong>
-                </div>
-                <p class="muted">October–December 2026 contribution records remain historical. The January 2027 contribution and penalty rules must also be reflected in the database functions and scheduled jobs.</p>
-            </div>
-            <div class="panel">
-                <h3>Administrator Account</h3>
-                <p id="settingsEmail" class="muted">Loading account...</p>
-            </div>
-        </section>
+                <tbody id="contributionsTable">
+                    <tr><td colspan="7" class="empty">Loading contributions...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
     </div>
+
+</section>
+
+<!-- ACTIVITIES -->
+<section class="page" id="page-activities">
+
+    <div class="page-heading">
+        <div>
+            <h1>Welfare Activities</h1>
+            <p>Plan and manage welfare activities.</p>
+        </div>
+
+        <button class="btn btn-green" onclick="openActivityModal()">
+            + Add Activity
+        </button>
+    </div>
+
+    <div class="panel">
+
+        <div class="filters">
+            <input id="activitySearch" placeholder="Search activities..." oninput="renderActivities()">
+
+            <select id="activityStatusFilter" onchange="renderActivities()">
+                <option value="">All statuses</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="completed">Completed</option>
+                <option value="closed">Closed</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ACTIVITY</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <th>LOCATION</th>
+                        <th>BUDGET</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activitiesTable">
+                    <tr><td colspan="7" class="empty">Loading activities...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="page-finance">
+
+    <div class="page-heading">
+        <div>
+            <h1>Finance & Expenditure</h1>
+            <p>Record and monitor welfare expenditure.</p>
+        </div>
+
+        <button class="btn btn-green" onclick="openExpenseModal()">
+            + Record Expense
+        </button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <small>TOTAL EXPENDITURE</small>
+            <h2 id="financeTotal">MWK 0</h2>
+        </div>
+
+        <div class="stat">
+            <small>NUMBER OF EXPENSES</small>
+            <h2 id="financeCount">0</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="filters">
+            <input type="month" id="expenseMonth" onchange="loadFinance()">
+            <input id="expenseSearch" placeholder="Search description or recipient..." oninput="renderExpenses()">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>DESCRIPTION</th>
+                        <th>ACTIVITY</th>
+                        <th>PAID TO</th>
+                        <th>REFERENCE</th>
+                        <th>AMOUNT</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expensesTable">
+                    <tr><td colspan="6" class="empty">Loading expenses...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="page-reports">
+
+    <div class="page-heading">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Contribution performance for a selected month.</p>
+        </div>
+
+        <button class="btn" onclick="loadReports()">Generate Report</button>
+    </div>
+
+    <div class="panel">
+
+        <div class="filters">
+            <input type="month" id="reportMonth" min="2026-10">
+        </div>
+
+        <div id="reportResults">
+            <p class="muted">Select a month and generate a report.</p>
+        </div>
+
+        <button class="btn btn-light" onclick="exportContributionCSV()">
+            Export Contribution CSV
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="page" id="page-announcements">
+
+    <div class="page-heading">
+        <div>
+            <h1>Announcements</h1>
+            <p>Communication with welfare members.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Member Communication</h3>
+
+        <p class="muted">
+            Announcements are not connected to a database table in this version.
+            You can continue sharing welfare activity information with the WhatsApp group
+            from the activities section.
+        </p>
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+
+    <div class="page-heading">
+        <div>
+            <h1>System Information</h1>
+            <p>Basic welfare contribution settings.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3>Contribution Rules</h3>
+
+        <div class="notice">
+            Historical December 2026 contribution: <strong>MWK 7,000</strong><br>
+            Monthly contribution from January 2027: <strong>MWK 10,000</strong><br>
+            Payment opening day: <strong>24th of each month</strong><br>
+            Payment deadline: <strong>31st of each month</strong><br>
+            Late payment penalty from January 2027: <strong>None</strong><br>
+            Payment entry limit: <strong>MWK 10,000 per entry</strong><br>
+            Payment recording: <strong>Administrator only</strong>
+        </div>
+
+        <p class="muted">
+            The January 2027 contribution rules are configured in the database.
+            The administrator dashboard displays the stored contribution obligations.
+        </p>
+
+    </div>
+
+    <div class="panel">
+        <h3>Administrator Account</h3>
+        <p id="settingsEmail" class="muted">Loading account...</p>
+    </div>
+
+</section>
+
+</div>
 </main>
 </div>
 
 <!-- PAYMENT MODAL -->
 <div class="modal" id="paymentModal">
+
     <div class="modal-card">
+
         <div class="modal-head">
             <h3>Record Member Payment</h3>
             <button class="close" onclick="closeModal('paymentModal')">✕</button>
         </div>
+
         <div class="notice">
             Record a payment against an existing monthly contribution.
-            Each payment entry must be between MWK 1 and MWK 10,000 and cannot exceed the month's outstanding balance.
+            Each payment entry must be between MWK 1 and MWK 10,000
+            and cannot exceed the month's outstanding balance.
         </div>
 
         <form id="paymentForm">
+
             <div class="field">
                 <label>Select Member</label>
                 <select id="paymentMember" required>
                     <option value="">Loading members...</option>
                 </select>
             </div>
+
             <div class="field">
                 <label>Contribution Month</label>
                 <input type="month" id="paymentMonth" min="2026-10" required>
             </div>
+
             <div class="field">
                 <label>Payment Amount (MWK)</label>
-                <input type="number" id="paymentAmount" min="1" max="10000" step="1" placeholder="Maximum 10,000 per entry" required>
+                <input
+                    type="number"
+                    id="paymentAmount"
+                    min="1"
+                    max="10000"
+                    step="1"
+                    placeholder="Maximum 10,000 per entry"
+                    required
+                >
                 <small class="muted">For multiple months, record each month separately.</small>
             </div>
+
             <div id="paymentBalanceInfo" class="notice" style="display:none"></div>
+
             <div class="form-actions">
-                <button class="btn btn-green" type="submit" id="paymentSubmit">Save Payment</button>
-                <button class="btn btn-light" type="button" onclick="closeModal('paymentModal')">Cancel</button>
+                <button class="btn btn-green" type="submit" id="paymentSubmit">
+                    Save Payment
+                </button>
+
+                <button class="btn btn-light" type="button" onclick="closeModal('paymentModal')">
+                    Cancel
+                </button>
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <!-- ACTIVITY MODAL -->
 <div class="modal" id="activityModal">
+
     <div class="modal-card">
+
         <div class="modal-head">
             <h3 id="activityModalTitle">Add Welfare Activity</h3>
             <button class="close" onclick="closeModal('activityModal')">✕</button>
         </div>
+
         <form id="activityForm">
+
             <input type="hidden" id="activityId">
+
             <div class="field">
                 <label>Activity Title</label>
                 <input id="activityTitle" required>
             </div>
+
             <div class="form-grid">
+
                 <div class="field">
                     <label>Category</label>
                     <input id="activityCategory" placeholder="e.g. Birthday, Funeral, Hospital" required>
                 </div>
+
                 <div class="field">
                     <label>Activity Date</label>
                     <input type="date" id="activityDate">
                 </div>
+
                 <div class="field">
                     <label>Location</label>
                     <input id="activityLocation">
                 </div>
+
                 <div class="field">
                     <label>Budget Amount (MWK)</label>
                     <input type="number" id="activityBudget" min="0" step="1" value="0">
                 </div>
+
                 <div class="field">
                     <label>Status</label>
                     <select id="activityStatus">
@@ -813,61 +1039,82 @@ td strong{font-size:11px}
                         <option value="closed">Closed</option>
                     </select>
                 </div>
+
             </div>
+
             <div class="field">
                 <label>Description</label>
                 <textarea id="activityDescription"></textarea>
             </div>
+
             <div class="form-actions">
                 <button class="btn btn-green" type="submit">Save Activity</button>
                 <button class="btn btn-light" type="button" onclick="closeModal('activityModal')">Cancel</button>
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <!-- EXPENSE MODAL -->
 <div class="modal" id="expenseModal">
+
     <div class="modal-card">
+
         <div class="modal-head">
             <h3>Record Welfare Expense</h3>
             <button class="close" onclick="closeModal('expenseModal')">✕</button>
         </div>
+
         <form id="expenseForm">
+
             <div class="field">
                 <label>Related Activity</label>
                 <select id="expenseActivity">
                     <option value="">General welfare expenditure</option>
                 </select>
             </div>
+
             <div class="field">
                 <label>Expense Date</label>
                 <input type="date" id="expenseDate" required>
             </div>
+
             <div class="field">
                 <label>Description</label>
                 <input id="expenseDescription" required>
             </div>
+
             <div class="form-grid">
+
                 <div class="field">
                     <label>Amount (MWK)</label>
                     <input type="number" id="expenseAmount" min="1" step="1" required>
                 </div>
+
                 <div class="field">
                     <label>Paid To</label>
                     <input id="expensePaidTo">
                 </div>
+
             </div>
+
             <div class="field">
                 <label>Receipt / Transaction Reference</label>
                 <input id="expenseReference">
             </div>
+
             <div class="form-actions">
                 <button class="btn btn-green" type="submit">Save Expense</button>
                 <button class="btn btn-light" type="button" onclick="closeModal('expenseModal')">Cancel</button>
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -880,6 +1127,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const PAYMENT_LIMIT = 10000;
 const MIN_CONTRIBUTION_MONTH = "2026-10";
+const FIRST_2027_MONTH = "2027-01";
 
 let currentUser = null;
 let currentProfile = null;
@@ -890,23 +1138,36 @@ let expenses = [];
 let activityMap = {};
 let lastContributionRows = [];
 
-const money = value => "MWK " + Number(value || 0).toLocaleString("en-US");
+const money = value =>
+    "MWK " + Number(value || 0).toLocaleString("en-US");
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
 }[c]));
 
 const today = () => {
     const d = new Date();
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0,10);
 };
 
 const currentMonth = () => today().slice(0,7);
+
+const dashboardMonth = () =>
+    currentMonth() < FIRST_2027_MONTH
+        ? FIRST_2027_MONTH
+        : currentMonth();
+
 const monthStart = month => month + "-01";
 
 const monthEnd = month => {
     const [y,m] = month.split("-").map(Number);
-    return new Date(y,m,1).toISOString().slice(0,10);
+    return new Date(Date.UTC(y,m,1)).toISOString().slice(0,10);
 };
 
 const niceDate = value => value
@@ -916,14 +1177,16 @@ const niceDate = value => value
 const statusBadge = status =>
     `<span class="badge ${esc(status)}">${esc(status || "unknown")}</span>`;
 
-/* LIGHT AND DARK MODE */
+/* THEME */
 
 function applyTheme(theme) {
     document.body.setAttribute("data-theme",theme);
 
     const button = document.getElementById("themeToggle");
+
     if (button) {
-        button.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+        button.textContent =
+            theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
     }
 }
 
@@ -940,26 +1203,42 @@ function initialiseTheme() {
     applyTheme(saved);
 }
 
+/* GENERAL */
+
 function notify(message) {
     const el = document.getElementById("toast");
+
     el.textContent = message;
     el.classList.add("show");
+
     setTimeout(() => el.classList.remove("show"),3500);
 }
 
 function showPage(name,button) {
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p =>
+        p.classList.remove("active")
+    );
+
     document.getElementById("page-" + name).classList.add("active");
 
-    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".nav button").forEach(b =>
+        b.classList.remove("active")
+    );
 
     if (button) {
         button.classList.add("active");
     } else {
         const navButtons = [...document.querySelectorAll(".nav button")];
+
         const index = {
-            dashboard:0,members:1,contributions:2,activities:3,
-            finance:4,reports:5,announcements:6,settings:7
+            dashboard:0,
+            members:1,
+            contributions:2,
+            activities:3,
+            finance:4,
+            reports:5,
+            announcements:6,
+            settings:7
         }[name];
 
         if (navButtons[index]) navButtons[index].classList.add("active");
@@ -976,7 +1255,8 @@ function showPage(name,button) {
         settings:"System Information"
     };
 
-    document.getElementById("topTitle").textContent = titles[name] || "Dashboard";
+    document.getElementById("topTitle").textContent =
+        titles[name] || "Dashboard";
 
     if (window.innerWidth <= 700) toggleSidebar(false);
 
@@ -987,7 +1267,10 @@ function showPage(name,button) {
 
     if (name === "reports") {
         const reportMonth = document.getElementById("reportMonth");
-        if (!reportMonth.value) reportMonth.value = currentMonth();
+
+        if (!reportMonth.value) {
+            reportMonth.value = dashboardMonth();
+        }
     }
 }
 
@@ -1007,12 +1290,16 @@ function closeModal(id) {
     document.getElementById(id).classList.remove("show");
 }
 
+/* INITIALISATION */
+
 async function initialise() {
     initialiseTheme();
 
     document.getElementById("todayDate").textContent =
         new Date().toLocaleDateString(undefined,{
-            day:"numeric",month:"short",year:"numeric"
+            day:"numeric",
+            month:"short",
+            year:"numeric"
         });
 
     const {data:{session},error} = await db.auth.getSession();
@@ -1051,10 +1338,10 @@ async function initialise() {
     document.getElementById("settingsEmail").textContent =
         currentUser.email || "Administrator";
 
-    document.getElementById("conMonth").value = currentMonth();
-    document.getElementById("paymentMonth").value = currentMonth();
+    document.getElementById("conMonth").value = dashboardMonth();
+    document.getElementById("paymentMonth").value = dashboardMonth();
     document.getElementById("expenseMonth").value = currentMonth();
-    document.getElementById("reportMonth").value = currentMonth();
+    document.getElementById("reportMonth").value = dashboardMonth();
     document.getElementById("expenseDate").value = today();
 
     await loadMembers();
@@ -1071,67 +1358,121 @@ async function logout() {
 
 async function loadMembers() {
     const tbody = document.getElementById("membersTable");
-    tbody.innerHTML = `<tr><td colspan="5" class="empty">Loading members...</td></tr>`;
+
+    tbody.innerHTML =
+        `<tr><td colspan="5" class="empty">Loading members...</td></tr>`;
+
+    /*
+       Get only accounts assigned the member role.
+       This prevents the administrator profile from appearing
+       in the members list and payment dropdown.
+    */
+
+    const {data:roleRows,error:roleError} = await db
+        .from("user_roles")
+        .select("user_id")
+        .eq("role","member");
+
+    if (roleError) {
+        tbody.innerHTML =
+            `<tr><td colspan="5" class="empty">${esc(roleError.message)}</td></tr>`;
+
+        notify("Could not load member accounts.");
+        return;
+    }
+
+    const memberIds = [...new Set((roleRows || []).map(r => r.user_id))];
+
+    if (!memberIds.length) {
+        members = [];
+        renderMembers();
+        populatePaymentMembers();
+        populateExpenseActivities();
+        return;
+    }
 
     const {data,error} = await db
         .from("profiles")
         .select("id,full_name,phone_number,email,account_status,created_at")
+        .in("id",memberIds)
         .order("full_name");
 
     if (error) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;
+        tbody.innerHTML =
+            `<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;
+
         notify("Could not load members.");
         return;
     }
 
     members = data || [];
+
     renderMembers();
     populatePaymentMembers();
     populateExpenseActivities();
 }
 
 function renderMembers() {
-    const search = document.getElementById("memberSearch").value.toLowerCase();
-    const status = document.getElementById("memberStatusFilter").value;
+    const search =
+        document.getElementById("memberSearch").value.toLowerCase();
+
+    const status =
+        document.getElementById("memberStatusFilter").value;
 
     const rows = members.filter(m => {
-        const text = [m.full_name,m.email,m.phone_number].join(" ").toLowerCase();
-        return text.includes(search) && (!status || m.account_status === status);
+        const text = [
+            m.full_name,
+            m.email,
+            m.phone_number
+        ].join(" ").toLowerCase();
+
+        return text.includes(search) &&
+            (!status || m.account_status === status);
     });
 
-    document.getElementById("membersTable").innerHTML = rows.length ? rows.map(m => `
-        <tr>
-            <td><strong>${esc(m.full_name || "Unnamed member")}</strong></td>
-            <td>${esc(m.phone_number || "—")}</td>
-            <td>${esc(m.email || "—")}</td>
-            <td>${statusBadge(m.account_status || "unknown")}</td>
-            <td>${niceDate((m.created_at || "").slice(0,10))}</td>
-        </tr>
-    `).join("") : `<tr><td colspan="5" class="empty">No members found.</td></tr>`;
+    document.getElementById("membersTable").innerHTML =
+        rows.length ? rows.map(m => `
+            <tr>
+                <td><strong>${esc(m.full_name || "Unnamed member")}</strong></td>
+                <td>${esc(m.phone_number || "—")}</td>
+                <td>${esc(m.email || "—")}</td>
+                <td>${statusBadge(m.account_status || "unknown")}</td>
+                <td>${niceDate((m.created_at || "").slice(0,10))}</td>
+            </tr>
+        `).join("") :
+        `<tr><td colspan="5" class="empty">No members found.</td></tr>`;
 }
 
 function populatePaymentMembers() {
     const select = document.getElementById("paymentMember");
 
-    select.innerHTML = `<option value="">Select a member</option>` +
-        members.map(m =>
-            `<option value="${m.id}">${esc(m.full_name || m.email || m.id)}</option>`
+    const activeMembers = members.filter(m =>
+        String(m.account_status || "").toLowerCase() === "active"
+    );
+
+    select.innerHTML =
+        `<option value="">Select an active member</option>` +
+        activeMembers.map(m =>
+            `<option value="${esc(m.id)}">${esc(m.full_name || m.email || m.id)}</option>`
         ).join("");
 }
 
 /* DASHBOARD */
 
+async function refreshDashboard() {
+    await loadMembers();
+    await loadDashboard();
+    await loadContributions();
+}
+
 async function loadDashboard() {
-    const month = currentMonth();
+    const month = dashboardMonth();
     const start = monthStart(month);
     const end = monthEnd(month);
 
-    const {count:memberCount,error:memberError} = await db
-        .from("user_roles")
-        .select("*",{count:"exact",head:true})
-        .eq("role","member");
-
-    if (memberError) console.error(memberError);
+    const activeMemberCount = members.filter(m =>
+        String(m.account_status || "").toLowerCase() === "active"
+    ).length;
 
     const {data:rows,error} = await db
         .from("contribution_obligations")
@@ -1141,36 +1482,164 @@ async function loadDashboard() {
 
     if (error) {
         console.error(error);
+
         document.getElementById("dashboardContribution").innerHTML =
             `<p class="muted">Unable to load contribution records: ${esc(error.message)}</p>`;
+
         return;
     }
 
-    const due = (rows || []).reduce((s,r) => s + Number(r.amount_due || 0),0);
-    const paid = (rows || []).reduce((s,r) => s + Number(r.amount_paid || 0),0);
-    const balance = due - paid;
+    const due = (rows || []).reduce(
+        (s,r) => s + Number(r.amount_due || 0),0
+    );
+
+    const paid = (rows || []).reduce(
+        (s,r) => s + Number(r.amount_paid || 0),0
+    );
+
+    const balance = Math.max(0,due-paid);
 
     document.getElementById("statMembers").textContent =
-        memberError ? "—" : memberCount;
+        activeMemberCount;
 
     document.getElementById("statExpected").textContent = money(due);
     document.getElementById("statPaid").textContent = money(paid);
     document.getElementById("statOutstanding").textContent = money(balance);
 
-    const fullyPaid = (rows || []).filter(r => r.status === "paid").length;
-    const partial = (rows || []).filter(r => r.status === "partial").length;
-    const unpaid = (rows || []).filter(r => r.status === "unpaid").length;
+    document.getElementById("dashboardMonthLabel").textContent =
+        "Contribution month: " + month;
+
+    const fullyPaid = (rows || []).filter(r =>
+        r.status === "paid"
+    ).length;
+
+    const partial = (rows || []).filter(r =>
+        r.status === "partial"
+    ).length;
+
+    const unpaid = (rows || []).filter(r =>
+        r.status === "unpaid"
+    ).length;
 
     document.getElementById("dashboardContribution").innerHTML = `
         <div class="stats">
-            <div><small class="muted">Fully paid</small><h2>${fullyPaid}</h2></div>
-            <div><small class="muted">Partially paid</small><h2>${partial}</h2></div>
-            <div><small class="muted">Unpaid</small><h2>${unpaid}</h2></div>
+            <div>
+                <small class="muted">Fully paid</small>
+                <h2>${fullyPaid}</h2>
+            </div>
+
+            <div>
+                <small class="muted">Partially paid</small>
+                <h2>${partial}</h2>
+            </div>
+
+            <div>
+                <small class="muted">Unpaid</small>
+                <h2>${unpaid}</h2>
+            </div>
         </div>
-        <p class="muted">Contribution summary for ${esc(month)}.</p>
+
+        <p class="muted">
+            Contribution summary for ${esc(month)}.
+        </p>
     `;
 
+    await loadAnnualSummary();
     await loadDashboardActivities();
+}
+
+/* 2027 ANNUAL SUMMARY */
+
+async function loadAnnualSummary() {
+    const el = document.getElementById("annualSummary");
+
+    el.innerHTML =
+        `<div class="loading">Loading annual contribution figures...</div>`;
+
+    const {data,error} = await db
+        .from("contribution_obligations")
+        .select("id,member_id,contribution_month,amount_due,amount_paid,penalty_amount_due,status")
+        .gte("contribution_month","2027-01-01")
+        .lt("contribution_month","2028-01-01");
+
+    if (error) {
+        console.error(error);
+
+        el.innerHTML =
+            `<p class="muted">Unable to load annual summary: ${esc(error.message)}</p>`;
+
+        return;
+    }
+
+    const rows = data || [];
+
+    const expected = rows.reduce(
+        (sum,r) => sum + Number(r.amount_due || 0),0
+    );
+
+    const collected = rows.reduce(
+        (sum,r) => sum + Number(r.amount_paid || 0),0
+    );
+
+    const outstanding = Math.max(0,expected-collected);
+
+    const penalties = rows.reduce(
+        (sum,r) => sum + Number(r.penalty_amount_due || 0),0
+    );
+
+    const uniqueMembers = new Set(rows.map(r => r.member_id)).size;
+
+    const collectionRate = expected > 0
+        ? Math.round((collected/expected)*100)
+        : 0;
+
+    el.innerHTML = `
+        <div class="annual-grid">
+
+            <div class="annual-item">
+                <small>ANNUAL EXPECTED</small>
+                <strong>${money(expected)}</strong>
+            </div>
+
+            <div class="annual-item">
+                <small>ANNUAL COLLECTED</small>
+                <strong>${money(collected)}</strong>
+            </div>
+
+            <div class="annual-item">
+                <small>ANNUAL OUTSTANDING</small>
+                <strong>${money(outstanding)}</strong>
+            </div>
+
+            <div class="annual-item">
+                <small>ANNUAL PENALTIES</small>
+                <strong>${money(penalties)}</strong>
+            </div>
+
+        </div>
+
+        <div style="margin-top:17px;display:flex;gap:20px;flex-wrap:wrap">
+            <div>
+                <small class="muted">Members with obligations</small>
+                <h3>${uniqueMembers}</h3>
+            </div>
+
+            <div>
+                <small class="muted">Obligation records</small>
+                <h3>${rows.length}</h3>
+            </div>
+
+            <div>
+                <small class="muted">Collection rate</small>
+                <h3>${collectionRate}%</h3>
+            </div>
+        </div>
+
+        <div class="notice" style="margin-top:15px;margin-bottom:0">
+            2027 contribution policy: MWK 10,000 per member per month.
+            No late-payment penalties. Payment window: 24th to 31st.
+        </div>
+    `;
 }
 
 async function loadDashboardActivities() {
@@ -1188,36 +1657,54 @@ async function loadDashboardActivities() {
     }
 
     el.innerHTML = data && data.length ? `
-        <div class="table-wrap"><table>
-            <thead><tr><th>ACTIVITY</th><th>CATEGORY</th><th>DATE</th><th>STATUS</th></tr></thead>
-            <tbody>${data.map(a => `
-                <tr>
-                    <td><strong>${esc(a.title)}</strong></td>
-                    <td>${esc(a.category || "—")}</td>
-                    <td>${niceDate(a.activity_date)}</td>
-                    <td>${statusBadge(a.status)}</td>
-                </tr>
-            `).join("")}</tbody>
-        </table></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ACTIVITY</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${data.map(a => `
+                        <tr>
+                            <td><strong>${esc(a.title)}</strong></td>
+                            <td>${esc(a.category || "—")}</td>
+                            <td>${niceDate(a.activity_date)}</td>
+                            <td>${statusBadge(a.status)}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
     ` : `<p class="empty">No welfare activities recorded yet.</p>`;
 }
 
 /* CONTRIBUTIONS */
 
 async function loadContributions() {
-    const month = document.getElementById("conMonth").value || currentMonth();
+    const month =
+        document.getElementById("conMonth").value || dashboardMonth();
 
     if (month < MIN_CONTRIBUTION_MONTH) {
         notify("Contribution records can be viewed from October 2026 onwards.");
-        document.getElementById("conMonth").value = MIN_CONTRIBUTION_MONTH;
+
+        document.getElementById("conMonth").value =
+            MIN_CONTRIBUTION_MONTH;
+
         return;
     }
 
     const start = monthStart(month);
     const end = monthEnd(month);
+
     const tbody = document.getElementById("contributionsTable");
 
-    tbody.innerHTML = `<tr><td colspan="7" class="empty">Loading contributions...</td></tr>`;
+    tbody.innerHTML =
+        `<tr><td colspan="7" class="empty">Loading contributions...</td></tr>`;
 
     const {data,error} = await db
         .from("contribution_obligations")
@@ -1227,18 +1714,30 @@ async function loadContributions() {
         .order("contribution_month");
 
     if (error) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
+        tbody.innerHTML =
+            `<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
+
         notify("Unable to load contribution records.");
         return;
     }
 
     obligations = data || [];
+
     renderContributions();
 
-    const due = obligations.reduce((s,r) => s + Number(r.amount_due || 0),0);
-    const paid = obligations.reduce((s,r) => s + Number(r.amount_paid || 0),0);
-    const balance = due - paid;
-    const paidCount = obligations.filter(r => r.status === "paid").length;
+    const due = obligations.reduce(
+        (s,r) => s + Number(r.amount_due || 0),0
+    );
+
+    const paid = obligations.reduce(
+        (s,r) => s + Number(r.amount_paid || 0),0
+    );
+
+    const balance = Math.max(0,due-paid);
+
+    const paidCount = obligations.filter(r =>
+        r.status === "paid"
+    ).length;
 
     document.getElementById("conExpected").textContent = money(due);
     document.getElementById("conPaid").textContent = money(paid);
@@ -1247,41 +1746,67 @@ async function loadContributions() {
 }
 
 function renderContributions() {
-    const search = (document.getElementById("conSearch").value || "").toLowerCase();
-    const status = document.getElementById("conStatus").value;
+    const search =
+        (document.getElementById("conSearch").value || "").toLowerCase();
+
+    const status =
+        document.getElementById("conStatus").value;
 
     const rows = obligations.filter(r => {
         const member = members.find(m => m.id === r.member_id);
         const name = member?.full_name || member?.email || "";
+
         return name.toLowerCase().includes(search) &&
             (!status || r.status === status);
     });
 
     lastContributionRows = rows;
 
-    document.getElementById("contributionsTable").innerHTML = rows.length ? rows.map(r => {
-        const member = members.find(m => m.id === r.member_id);
-        const due = Number(r.amount_due || 0);
-        const paid = Number(r.amount_paid || 0);
-        const balance = due - paid;
+    document.getElementById("contributionsTable").innerHTML =
+        rows.length ? rows.map(r => {
+            const member = members.find(m => m.id === r.member_id);
 
-        return `
-            <tr>
-                <td><strong>${esc(member?.full_name || member?.email || "Member")}</strong></td>
-                <td>${esc(String(r.contribution_month).slice(0,7))}</td>
-                <td class="amount">${money(due)}</td>
-                <td class="amount">${money(paid)}</td>
-                <td class="amount">${money(balance)}</td>
-                <td>${statusBadge(r.status)}</td>
-                <td>
-                    ${balance > 0
-                        ? `<button class="btn btn-small btn-green" onclick="openPaymentModal('${r.member_id}','${String(r.contribution_month).slice(0,7)}',${balance})">Record</button>`
-                        : `<span class="muted">Settled</span>`
-                    }
-                </td>
-            </tr>
-        `;
-    }).join("") : `<tr><td colspan="7" class="empty">No contribution records found for this month.</td></tr>`;
+            const due = Number(r.amount_due || 0);
+            const paid = Number(r.amount_paid || 0);
+            const balance = Math.max(0,due-paid);
+
+            return `
+                <tr>
+                    <td>
+                        <strong>${esc(member?.full_name || member?.email || "Member")}</strong>
+                    </td>
+
+                    <td>${esc(String(r.contribution_month).slice(0,7))}</td>
+
+                    <td class="amount">${money(due)}</td>
+
+                    <td class="amount">${money(paid)}</td>
+
+                    <td class="amount">${money(balance)}</td>
+
+                    <td>${statusBadge(r.status)}</td>
+
+                    <td>
+                        ${balance > 0
+                            ? `
+                                <button
+                                    class="btn btn-small btn-green"
+                                    onclick="openPaymentModal(
+                                        '${r.member_id}',
+                                        '${String(r.contribution_month).slice(0,7)}',
+                                        ${balance}
+                                    )"
+                                >
+                                    Record
+                                </button>
+                            `
+                            : `<span class="muted">Settled</span>`
+                        }
+                    </td>
+                </tr>
+            `;
+        }).join("") :
+        `<tr><td colspan="7" class="empty">No contribution records found for this month.</td></tr>`;
 }
 
 function getSelectedObligation(memberId,month) {
@@ -1292,10 +1817,17 @@ function getSelectedObligation(memberId,month) {
 }
 
 function updatePaymentLimit() {
-    const memberId = document.getElementById("paymentMember").value;
-    const month = document.getElementById("paymentMonth").value;
-    const amountInput = document.getElementById("paymentAmount");
-    const info = document.getElementById("paymentBalanceInfo");
+    const memberId =
+        document.getElementById("paymentMember").value;
+
+    const month =
+        document.getElementById("paymentMonth").value;
+
+    const amountInput =
+        document.getElementById("paymentAmount");
+
+    const info =
+        document.getElementById("paymentBalanceInfo");
 
     amountInput.max = PAYMENT_LIMIT;
 
@@ -1308,8 +1840,10 @@ function updatePaymentLimit() {
 
     if (!obligation) {
         info.style.display = "block";
+
         info.textContent =
             "The selected member and month must have an existing contribution obligation before a payment can be recorded.";
+
         return;
     }
 
@@ -1318,124 +1852,170 @@ function updatePaymentLimit() {
         Number(obligation.amount_paid || 0);
 
     info.style.display = "block";
-    info.textContent = "Outstanding balance for this month: " + money(outstanding);
 
-    const allowed = Math.max(0,Math.min(PAYMENT_LIMIT,outstanding));
+    info.textContent =
+        "Outstanding balance for this month: " + money(outstanding);
+
+    const allowed = Math.max(
+        0,
+        Math.min(PAYMENT_LIMIT,outstanding)
+    );
+
     amountInput.max = allowed || PAYMENT_LIMIT;
 }
 
-function openPaymentModal(memberId="",month=currentMonth(),balance=null) {
+function openPaymentModal(memberId="",month=dashboardMonth(),balance=null) {
     document.getElementById("paymentForm").reset();
 
     populatePaymentMembers();
 
     document.getElementById("paymentMonth").value =
-        month < MIN_CONTRIBUTION_MONTH ? MIN_CONTRIBUTION_MONTH : month;
+        month < MIN_CONTRIBUTION_MONTH
+            ? MIN_CONTRIBUTION_MONTH
+            : month;
 
     document.getElementById("paymentMember").value = memberId;
 
-    const amountInput = document.getElementById("paymentAmount");
+    const amountInput =
+        document.getElementById("paymentAmount");
+
     amountInput.min = "1";
     amountInput.max = PAYMENT_LIMIT;
     amountInput.value = "";
 
-    const info = document.getElementById("paymentBalanceInfo");
+    const info =
+        document.getElementById("paymentBalanceInfo");
 
     if (balance !== null) {
         info.style.display = "block";
         info.textContent = "Outstanding balance: " + money(balance);
+
         amountInput.max = Math.min(PAYMENT_LIMIT,balance);
     } else {
         info.style.display = "none";
     }
 
     document.getElementById("paymentModal").classList.add("show");
+
     updatePaymentLimit();
 }
 
-document.getElementById("paymentMember").addEventListener("change",updatePaymentLimit);
-document.getElementById("paymentMonth").addEventListener("change",() => {
-    const month = document.getElementById("paymentMonth").value;
+document.getElementById("paymentMember").addEventListener(
+    "change",
+    updatePaymentLimit
+);
 
-    if (month && month < MIN_CONTRIBUTION_MONTH) {
-        document.getElementById("paymentMonth").value = MIN_CONTRIBUTION_MONTH;
-        notify("Payments can be recorded from October 2026 onwards.");
+document.getElementById("paymentMonth").addEventListener(
+    "change",
+    () => {
+        const month =
+            document.getElementById("paymentMonth").value;
+
+        if (month && month < MIN_CONTRIBUTION_MONTH) {
+            document.getElementById("paymentMonth").value =
+                MIN_CONTRIBUTION_MONTH;
+
+            notify("Payments can be recorded from October 2026 onwards.");
+        }
+
+        updatePaymentLimit();
     }
+);
 
-    updatePaymentLimit();
-});
+document.getElementById("paymentForm").addEventListener(
+    "submit",
+    async e => {
+        e.preventDefault();
 
-document.getElementById("paymentForm").addEventListener("submit",async e => {
-    e.preventDefault();
+        const memberId =
+            document.getElementById("paymentMember").value;
 
-    const memberId = document.getElementById("paymentMember").value;
-    const month = document.getElementById("paymentMonth").value;
-    const amount = Number(document.getElementById("paymentAmount").value);
-    const button = document.getElementById("paymentSubmit");
+        const month =
+            document.getElementById("paymentMonth").value;
 
-    if (!memberId || !month || !Number.isFinite(amount) || amount <= 0) {
-        notify("Please provide valid payment details.");
-        return;
+        const amount =
+            Number(document.getElementById("paymentAmount").value);
+
+        const button =
+            document.getElementById("paymentSubmit");
+
+        if (!memberId || !month || !Number.isFinite(amount) || amount <= 0) {
+            notify("Please provide valid payment details.");
+            return;
+        }
+
+        if (month < MIN_CONTRIBUTION_MONTH) {
+            notify("Payments can only be recorded from October 2026 onwards.");
+            return;
+        }
+
+        if (amount > PAYMENT_LIMIT) {
+            notify("A single payment entry cannot exceed MWK 10,000.");
+            return;
+        }
+
+        const obligation = getSelectedObligation(memberId,month);
+
+        if (!obligation) {
+            notify("No contribution obligation exists for this member and month.");
+            return;
+        }
+
+        const outstanding =
+            Number(obligation.amount_due || 0) -
+            Number(obligation.amount_paid || 0);
+
+        if (amount > outstanding) {
+            notify(
+                "Payment cannot exceed the outstanding balance of " +
+                money(outstanding) + "."
+            );
+
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const {data,error} = await db.rpc(
+                "admin_record_contribution_payment",
+                {
+                    p_member_id:memberId,
+                    p_contribution_month:monthStart(month),
+                    p_amount:amount
+                }
+            );
+
+            if (error) throw error;
+
+            closeModal("paymentModal");
+
+            notify("Payment recorded successfully.");
+
+            await loadContributions();
+            await loadDashboard();
+
+        } catch(error) {
+            console.error(error);
+
+            notify(error.message || "Could not record payment.");
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save Payment";
+        }
     }
-
-    if (month < MIN_CONTRIBUTION_MONTH) {
-        notify("Payments can only be recorded from October 2026 onwards.");
-        return;
-    }
-
-    if (amount > PAYMENT_LIMIT) {
-        notify("A single payment entry cannot exceed MWK 10,000.");
-        return;
-    }
-
-    const obligation = getSelectedObligation(memberId,month);
-
-    if (!obligation) {
-        notify("No contribution obligation exists for this member and month.");
-        return;
-    }
-
-    const outstanding =
-        Number(obligation.amount_due || 0) -
-        Number(obligation.amount_paid || 0);
-
-    if (amount > outstanding) {
-        notify("Payment cannot exceed the outstanding balance of " + money(outstanding) + ".");
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    try {
-        const {data,error} = await db.rpc("admin_record_contribution_payment",{
-            p_member_id:memberId,
-            p_contribution_month:monthStart(month),
-            p_amount:amount
-        });
-
-        if (error) throw error;
-
-        closeModal("paymentModal");
-        notify("Payment recorded successfully.");
-
-        await loadContributions();
-        await loadDashboard();
-
-    } catch(error) {
-        console.error(error);
-        notify(error.message || "Could not record payment.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Save Payment";
-    }
-});
+);
 
 /* WELFARE ACTIVITIES */
 
 async function loadActivities() {
-    const tbody = document.getElementById("activitiesTable");
-    tbody.innerHTML = `<tr><td colspan="7" class="empty">Loading activities...</td></tr>`;
+    const tbody =
+        document.getElementById("activitiesTable");
+
+    tbody.innerHTML =
+        `<tr><td colspan="7" class="empty">Loading activities...</td></tr>`;
 
     const {data,error} = await db
         .from("welfare_activities")
@@ -1443,54 +2023,79 @@ async function loadActivities() {
         .order("created_at",{ascending:false});
 
     if (error) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
+        tbody.innerHTML =
+            `<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
+
         return;
     }
 
     activities = data || [];
+
     activityMap = {};
-    activities.forEach(a => activityMap[a.id] = a.title);
+
+    activities.forEach(a => {
+        activityMap[a.id] = a.title;
+    });
 
     renderActivities();
     populateExpenseActivities();
 }
 
 function renderActivities() {
-    const search = (document.getElementById("activitySearch").value || "").toLowerCase();
-    const status = document.getElementById("activityStatusFilter").value;
+    const search =
+        (document.getElementById("activitySearch").value || "").toLowerCase();
+
+    const status =
+        document.getElementById("activityStatusFilter").value;
 
     const rows = activities.filter(a =>
         [a.title,a.category,a.location].join(" ").toLowerCase().includes(search) &&
         (!status || a.status === status)
     );
 
-    document.getElementById("activitiesTable").innerHTML = rows.length ? rows.map(a => `
-        <tr>
-            <td><strong>${esc(a.title)}</strong></td>
-            <td>${esc(a.category || "—")}</td>
-            <td>${niceDate(a.activity_date)}</td>
-            <td>${esc(a.location || "—")}</td>
-            <td class="amount">${money(a.budget_amount)}</td>
-            <td>${statusBadge(a.status)}</td>
-            <td>
-                <button class="btn btn-small btn-light" onclick="editActivity('${a.id}')">Edit</button>
-                <button class="btn btn-small btn-light" onclick="shareActivity('${a.id}')">WhatsApp</button>
-            </td>
-        </tr>
-    `).join("") : `<tr><td colspan="7" class="empty">No activities found.</td></tr>`;
+    document.getElementById("activitiesTable").innerHTML =
+        rows.length ? rows.map(a => `
+            <tr>
+                <td><strong>${esc(a.title)}</strong></td>
+                <td>${esc(a.category || "—")}</td>
+                <td>${niceDate(a.activity_date)}</td>
+                <td>${esc(a.location || "—")}</td>
+                <td class="amount">${money(a.budget_amount)}</td>
+                <td>${statusBadge(a.status)}</td>
+
+                <td>
+                    <button class="btn btn-small btn-light"
+                        onclick="editActivity('${a.id}')">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-small btn-light"
+                        onclick="shareActivity('${a.id}')">
+                        WhatsApp
+                    </button>
+                </td>
+            </tr>
+        `).join("") :
+        `<tr><td colspan="7" class="empty">No activities found.</td></tr>`;
 }
 
 function openActivityModal() {
     document.getElementById("activityForm").reset();
+
     document.getElementById("activityId").value = "";
-    document.getElementById("activityModalTitle").textContent = "Add Welfare Activity";
+
+    document.getElementById("activityModalTitle").textContent =
+        "Add Welfare Activity";
+
     document.getElementById("activityBudget").value = "0";
     document.getElementById("activityStatus").value = "draft";
+
     document.getElementById("activityModal").classList.add("show");
 }
 
 function editActivity(id) {
     const a = activities.find(x => x.id === id);
+
     if (!a) return;
 
     document.getElementById("activityId").value = a.id;
@@ -1501,53 +2106,69 @@ function editActivity(id) {
     document.getElementById("activityBudget").value = a.budget_amount || 0;
     document.getElementById("activityStatus").value = a.status || "draft";
     document.getElementById("activityDescription").value = a.description || "";
-    document.getElementById("activityModalTitle").textContent = "Edit Welfare Activity";
+
+    document.getElementById("activityModalTitle").textContent =
+        "Edit Welfare Activity";
+
     document.getElementById("activityModal").classList.add("show");
 }
 
-document.getElementById("activityForm").addEventListener("submit",async e => {
-    e.preventDefault();
+document.getElementById("activityForm").addEventListener(
+    "submit",
+    async e => {
+        e.preventDefault();
 
-    const id = document.getElementById("activityId").value;
+        const id =
+            document.getElementById("activityId").value;
 
-    const payload = {
-        title:document.getElementById("activityTitle").value.trim(),
-        category:document.getElementById("activityCategory").value.trim(),
-        activity_date:document.getElementById("activityDate").value || null,
-        location:document.getElementById("activityLocation").value.trim() || null,
-        budget_amount:Number(document.getElementById("activityBudget").value || 0),
-        status:document.getElementById("activityStatus").value,
-        description:document.getElementById("activityDescription").value.trim() || null
-    };
+        const payload = {
+            title:document.getElementById("activityTitle").value.trim(),
+            category:document.getElementById("activityCategory").value.trim(),
+            activity_date:document.getElementById("activityDate").value || null,
+            location:document.getElementById("activityLocation").value.trim() || null,
+            budget_amount:Number(document.getElementById("activityBudget").value || 0),
+            status:document.getElementById("activityStatus").value,
+            description:document.getElementById("activityDescription").value.trim() || null
+        };
 
-    if (!payload.title || !payload.category) {
-        notify("Please enter the activity title and category.");
-        return;
+        if (!payload.title || !payload.category) {
+            notify("Please enter the activity title and category.");
+            return;
+        }
+
+        let result;
+
+        if (id) {
+            result = await db
+                .from("welfare_activities")
+                .update(payload)
+                .eq("id",id);
+
+        } else {
+            payload.created_by = currentUser.id;
+
+            result = await db
+                .from("welfare_activities")
+                .insert(payload);
+        }
+
+        if (result.error) {
+            notify(result.error.message);
+            return;
+        }
+
+        closeModal("activityModal");
+
+        notify("Welfare activity saved.");
+
+        await loadActivities();
+        await loadDashboardActivities();
     }
-
-    let result;
-
-    if (id) {
-        result = await db.from("welfare_activities").update(payload).eq("id",id);
-    } else {
-        payload.created_by = currentUser.id;
-        result = await db.from("welfare_activities").insert(payload);
-    }
-
-    if (result.error) {
-        notify(result.error.message);
-        return;
-    }
-
-    closeModal("activityModal");
-    notify("Welfare activity saved.");
-
-    await loadActivities();
-    await loadDashboardActivities();
-});
+);
 
 function shareActivity(id) {
     const a = activities.find(x => x.id === id);
+
     if (!a) return;
 
     const message = [
@@ -1563,18 +2184,24 @@ function shareActivity(id) {
         a.description || ""
     ].join("\n");
 
-    window.open("https://wa.me/?text=" + encodeURIComponent(message),"_blank");
+    window.open(
+        "https://wa.me/?text=" + encodeURIComponent(message),
+        "_blank"
+    );
 }
 
 function populateExpenseActivities() {
-    const select = document.getElementById("expenseActivity");
+    const select =
+        document.getElementById("expenseActivity");
+
     if (!select) return;
 
     const current = select.value;
 
-    select.innerHTML = `<option value="">General welfare expenditure</option>` +
+    select.innerHTML =
+        `<option value="">General welfare expenditure</option>` +
         activities.map(a =>
-            `<option value="${a.id}">${esc(a.title)}</option>`
+            `<option value="${esc(a.id)}">${esc(a.title)}</option>`
         ).join("");
 
     if (current) select.value = current;
@@ -1583,7 +2210,9 @@ function populateExpenseActivities() {
 /* FINANCE */
 
 async function loadFinance() {
-    const month = document.getElementById("expenseMonth").value || currentMonth();
+    const month =
+        document.getElementById("expenseMonth").value || currentMonth();
+
     const start = monthStart(month);
     const end = monthEnd(month);
 
@@ -1600,90 +2229,119 @@ async function loadFinance() {
     if (error) {
         document.getElementById("expensesTable").innerHTML =
             `<tr><td colspan="6" class="empty">${esc(error.message)}</td></tr>`;
+
         return;
     }
 
     expenses = data || [];
+
     renderExpenses();
 }
 
 function renderExpenses() {
-    const search = (document.getElementById("expenseSearch").value || "").toLowerCase();
+    const search =
+        (document.getElementById("expenseSearch").value || "").toLowerCase();
 
     const rows = expenses.filter(e =>
-        [e.description,e.paid_to,e.receipt_reference].join(" ").toLowerCase().includes(search)
+        [e.description,e.paid_to,e.receipt_reference]
+            .join(" ")
+            .toLowerCase()
+            .includes(search)
     );
 
-    const total = rows.reduce((s,e) => s + Number(e.amount || 0),0);
+    const total = rows.reduce(
+        (s,e) => s + Number(e.amount || 0),0
+    );
 
-    document.getElementById("financeTotal").textContent = money(total);
-    document.getElementById("financeCount").textContent = rows.length;
+    document.getElementById("financeTotal").textContent =
+        money(total);
 
-    document.getElementById("expensesTable").innerHTML = rows.length ? rows.map(e => `
-        <tr>
-            <td>${niceDate(e.expense_date)}</td>
-            <td><strong>${esc(e.description)}</strong></td>
-            <td>${esc(activityMap[e.activity_id] || (e.activity_id ? "Activity" : "General"))}</td>
-            <td>${esc(e.paid_to || "—")}</td>
-            <td>${esc(e.receipt_reference || "—")}</td>
-            <td class="amount">${money(e.amount)}</td>
-        </tr>
-    `).join("") : `<tr><td colspan="6" class="empty">No expenses found for this month.</td></tr>`;
+    document.getElementById("financeCount").textContent =
+        rows.length;
+
+    document.getElementById("expensesTable").innerHTML =
+        rows.length ? rows.map(e => `
+            <tr>
+                <td>${niceDate(e.expense_date)}</td>
+                <td><strong>${esc(e.description)}</strong></td>
+                <td>${esc(activityMap[e.activity_id] || (e.activity_id ? "Activity" : "General"))}</td>
+                <td>${esc(e.paid_to || "—")}</td>
+                <td>${esc(e.receipt_reference || "—")}</td>
+                <td class="amount">${money(e.amount)}</td>
+            </tr>
+        `).join("") :
+        `<tr><td colspan="6" class="empty">No expenses found for this month.</td></tr>`;
 }
 
 function openExpenseModal() {
     document.getElementById("expenseForm").reset();
+
     document.getElementById("expenseDate").value = today();
+
     populateExpenseActivities();
+
     document.getElementById("expenseModal").classList.add("show");
 }
 
-document.getElementById("expenseForm").addEventListener("submit",async e => {
-    e.preventDefault();
+document.getElementById("expenseForm").addEventListener(
+    "submit",
+    async e => {
+        e.preventDefault();
 
-    const payload = {
-        activity_id:document.getElementById("expenseActivity").value || null,
-        expense_date:document.getElementById("expenseDate").value,
-        description:document.getElementById("expenseDescription").value.trim(),
-        amount:Number(document.getElementById("expenseAmount").value),
-        paid_to:document.getElementById("expensePaidTo").value.trim() || null,
-        receipt_reference:document.getElementById("expenseReference").value.trim() || null,
-        recorded_by:currentUser.id
-    };
+        const payload = {
+            activity_id:document.getElementById("expenseActivity").value || null,
+            expense_date:document.getElementById("expenseDate").value,
+            description:document.getElementById("expenseDescription").value.trim(),
+            amount:Number(document.getElementById("expenseAmount").value),
+            paid_to:document.getElementById("expensePaidTo").value.trim() || null,
+            receipt_reference:document.getElementById("expenseReference").value.trim() || null,
+            recorded_by:currentUser.id
+        };
 
-    if (!payload.description || !payload.expense_date || payload.amount <= 0) {
-        notify("Please complete the required expense details.");
-        return;
+        if (!payload.description || !payload.expense_date || payload.amount <= 0) {
+            notify("Please complete the required expense details.");
+            return;
+        }
+
+        const {error} = await db
+            .from("welfare_expenses")
+            .insert(payload);
+
+        if (error) {
+            notify(error.message);
+            return;
+        }
+
+        closeModal("expenseModal");
+
+        notify("Expense recorded successfully.");
+
+        await loadFinance();
     }
-
-    const {error} = await db.from("welfare_expenses").insert(payload);
-
-    if (error) {
-        notify(error.message);
-        return;
-    }
-
-    closeModal("expenseModal");
-    notify("Expense recorded successfully.");
-    await loadFinance();
-});
+);
 
 /* REPORTS */
 
 async function loadReports() {
-    const month = document.getElementById("reportMonth").value || currentMonth();
+    const month =
+        document.getElementById("reportMonth").value || dashboardMonth();
 
     if (month < MIN_CONTRIBUTION_MONTH) {
         notify("Reports are available from October 2026 onwards.");
-        document.getElementById("reportMonth").value = MIN_CONTRIBUTION_MONTH;
+
+        document.getElementById("reportMonth").value =
+            MIN_CONTRIBUTION_MONTH;
+
         return;
     }
 
     const start = monthStart(month);
     const end = monthEnd(month);
+
     const el = document.getElementById("reportResults");
 
-    el.innerHTML = `<p class="loading">Generating report...</p>`;
+    el.innerHTML =
+        `<p class="loading">Generating report...</p>`;
 
     const {data,error} = await db
         .from("contribution_obligations")
@@ -1692,35 +2350,83 @@ async function loadReports() {
         .lt("contribution_month",end);
 
     if (error) {
-        el.innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+        el.innerHTML =
+            `<p class="muted">${esc(error.message)}</p>`;
+
         return;
     }
 
     const rows = data || [];
-    const due = rows.reduce((s,r) => s + Number(r.amount_due || 0),0);
-    const paid = rows.reduce((s,r) => s + Number(r.amount_paid || 0),0);
-    const outstanding = due - paid;
-    const penalty = rows.reduce((s,r) => s + Number(r.penalty_amount_due || 0),0);
-    const paidCount = rows.filter(r => r.status === "paid").length;
-    const partialCount = rows.filter(r => r.status === "partial").length;
-    const unpaidCount = rows.filter(r => r.status === "unpaid").length;
-    const percent = due > 0 ? Math.round(paid / due * 100) : 0;
+
+    const due = rows.reduce(
+        (s,r) => s + Number(r.amount_due || 0),0
+    );
+
+    const paid = rows.reduce(
+        (s,r) => s + Number(r.amount_paid || 0),0
+    );
+
+    const outstanding = Math.max(0,due-paid);
+
+    const penalty = rows.reduce(
+        (s,r) => s + Number(r.penalty_amount_due || 0),0
+    );
+
+    const paidCount = rows.filter(r =>
+        r.status === "paid"
+    ).length;
+
+    const partialCount = rows.filter(r =>
+        r.status === "partial"
+    ).length;
+
+    const unpaidCount = rows.filter(r =>
+        r.status === "unpaid"
+    ).length;
+
+    const percent = due > 0
+        ? Math.round(paid/due*100)
+        : 0;
 
     el.innerHTML = `
         <h3>Contribution Report — ${esc(month)}</h3>
+
         <div class="stats">
-            <div><small class="muted">Expected</small><h2>${money(due)}</h2></div>
-            <div><small class="muted">Collected</small><h2>${money(paid)}</h2></div>
-            <div><small class="muted">Outstanding</small><h2>${money(outstanding)}</h2></div>
-            <div><small class="muted">Collection Rate</small><h2>${percent}%</h2></div>
+
+            <div>
+                <small class="muted">Expected</small>
+                <h2>${money(due)}</h2>
+            </div>
+
+            <div>
+                <small class="muted">Collected</small>
+                <h2>${money(paid)}</h2>
+            </div>
+
+            <div>
+                <small class="muted">Outstanding</small>
+                <h2>${money(outstanding)}</h2>
+            </div>
+
+            <div>
+                <small class="muted">Collection Rate</small>
+                <h2>${percent}%</h2>
+            </div>
+
         </div>
+
         <p>Fully paid obligations: <strong>${paidCount}</strong></p>
         <p>Partially paid obligations: <strong>${partialCount}</strong></p>
         <p>Unpaid obligations: <strong>${unpaidCount}</strong></p>
         <p>Penalty amount due: <strong>${money(penalty)}</strong></p>
-        <p class="muted">Report is based on the contribution obligation records for the selected month.</p>
+
+        <p class="muted">
+            Report is based on the contribution obligation records for the selected month.
+        </p>
     `;
 }
+
+/* CSV EXPORT */
 
 function exportContributionCSV() {
     if (!lastContributionRows.length) {
@@ -1729,12 +2435,22 @@ function exportContributionCSV() {
     }
 
     const lines = [
-        ["Member","Month","Amount Due","Amount Paid","Balance","Status"].join(",")
+        [
+            "Member",
+            "Month",
+            "Amount Due",
+            "Amount Paid",
+            "Balance",
+            "Status"
+        ].join(",")
     ];
 
     lastContributionRows.forEach(r => {
         const m = members.find(x => x.id === r.member_id);
-        const name = (m?.full_name || m?.email || "Member").replace(/"/g,'""');
+
+        const name = (m?.full_name || m?.email || "Member")
+            .replace(/"/g,'""');
+
         const due = Number(r.amount_due || 0);
         const paid = Number(r.amount_paid || 0);
 
@@ -1748,11 +2464,13 @@ function exportContributionCSV() {
         ].join(","));
     });
 
-    const blob = new Blob([lines.join("\n")],{
-        type:"text/csv;charset=utf-8;"
-    });
+    const blob = new Blob(
+        [lines.join("\n")],
+        {type:"text/csv;charset=utf-8;"}
+    );
 
     const url = URL.createObjectURL(blob);
+
     const a = document.createElement("a");
 
     a.href = url;
@@ -1761,6 +2479,8 @@ function exportContributionCSV() {
 
     URL.revokeObjectURL(url);
 }
+
+/* START SYSTEM */
 
 document.addEventListener("DOMContentLoaded",initialise);
 </script>
