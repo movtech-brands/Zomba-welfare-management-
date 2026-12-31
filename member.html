@@ -75,6 +75,8 @@ button{cursor:pointer}
   padding:0 30px;position:sticky;top:0;z-index:100
 }
 .topbar-left{display:flex;align-items:center;gap:13px}
+.theme-toggle{border:1px solid var(--border);background:#F5F8F6;color:var(--primary);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-toggle:hover{filter:brightness(.97)}
 .menu-toggle{display:none;border:0;background:transparent;font-size:22px;color:var(--primary);padding:5px}
 .page-heading{font-size:17px;font-weight:700}
 .topbar-user{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
@@ -191,6 +193,35 @@ tr:last-child td{border-bottom:0}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 .overlay{display:none}
 
+/* DARK MODE */
+body.dark-mode{
+  --background:#10191D;--white:#18252B;--text:#E6ECEF;--muted:#9BAAB0;--border:#2B3B42;--accent:#315047;--primary:#D4ECDD;--primary-light:#B9D9CA;
+  background:var(--background);color:var(--text)
+}
+body.dark-mode .main-area,body.dark-mode .content{background:var(--background)}
+body.dark-mode .topbar,body.dark-mode .stat-card,body.dark-mode .panel,body.dark-mode .member-card,body.dark-mode .activity-card,body.dark-mode .profile-item,body.dark-mode .contribution-rate{background:#18252B;color:var(--text);border-color:var(--border)}
+body.dark-mode .page-heading,body.dark-mode .stat-value,body.dark-mode .section-title,body.dark-mode .panel-header h2,body.dark-mode .empty-state strong,body.dark-mode .member-name,body.dark-mode .activity-card h3,body.dark-mode .profile-item strong,body.dark-mode .contribution-notice h3,body.dark-mode .contribution-notice strong,body.dark-mode .contribution-rate strong{color:#D4ECDD}
+body.dark-mode th{background:#223239;color:#B7C5C9}
+body.dark-mode td{color:#E0E7EA;border-color:var(--border)}
+body.dark-mode .form-control,body.dark-mode .secondary-button{background:#18252B;color:var(--text);border-color:var(--border)}
+body.dark-mode .theme-toggle{background:#263940;color:#F2F7F4;border-color:#40535B}
+body.dark-mode .contribution-notice{background:#1B302A;border-color:#315447}
+body.dark-mode .contribution-notice p{color:#C0D0C8}
+body.dark-mode .contribution-rate{background:#223239}
+body.dark-mode .avatar{background:#315047;color:#E2F3E9}
+body.dark-mode .loader-screen{background:#10191D;color:#E6ECEF}
+body.dark-mode .spinner{border-color:#34454C;border-top-color:#D4ECDD}
+body.dark-mode .message.error{background:#48282B;color:#FFC9CC}
+body.dark-mode .message.success{background:#1E3D30;color:#B9F0D0}
+body.dark-mode .badge.other{background:#2C3A40;color:#C6D0D4}
+body.dark-mode .badge.paid,body.dark-mode .badge.completed,body.dark-mode .badge.active{background:#1F4433;color:#B9F0D0}
+body.dark-mode .badge.unpaid,body.dark-mode .badge.cancelled{background:#48282B;color:#FFC9CC}
+body.dark-mode .badge.partial,body.dark-mode .badge.pending{background:#493A20;color:#FFE0A0}
+body.dark-mode .welcome-card{background:#203A43;color:#F4FAF7}
+body.dark-mode .welcome-card h1{color:#F4FAF7}
+body.dark-mode .sidebar{background:#0D2027}
+body.dark-mode .overlay.show{background:rgba(0,0,0,.65)}
+
 @media(max-width:1000px){
   .member-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -275,9 +306,14 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
       <div class="page-heading" id="pageHeading">Dashboard</div>
     </div>
 
-    <div class="topbar-user">
-      <div class="avatar" id="topAvatar">M</div>
-      <span id="topName">Member</span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <span id="themeIcon">🌙</span><span id="themeLabel">Dark mode</span>
+      </button>
+      <div class="topbar-user">
+        <div class="avatar" id="topAvatar">M</div>
+        <span id="topName">Member</span>
+      </div>
     </div>
   </header>
 
@@ -565,6 +601,30 @@ const db = window.supabase.createClient(
 );
 
 const $ = id => document.getElementById(id);
+
+/* LIGHT / DARK MODE */
+function applyTheme(theme){
+  const dark = theme === "dark";
+  document.body.classList.toggle("dark-mode", dark);
+  $("themeIcon").textContent = dark ? "☀️" : "🌙";
+  $("themeLabel").textContent = dark ? "Light mode" : "Dark mode";
+  $("themeToggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#10191D" : "#152D36");
+}
+
+function initialiseTheme(){
+  let savedTheme = "light";
+  try{ savedTheme = localStorage.getItem("zombaMemberTheme") || "light"; }catch(error){}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+}
+
+$("themeToggle").addEventListener("click",()=>{
+  const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+  applyTheme(nextTheme);
+  try{ localStorage.setItem("zombaMemberTheme",nextTheme); }catch(error){}
+});
+
+initialiseTheme();
 
 let currentUser = null;
 let currentProfile = null;
